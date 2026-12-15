@@ -4,7 +4,6 @@ SUBDIRS = IO
 SUBDIRS_NOMULTI = \
 EXR \
 FFmpeg \
-OCIO \
 OIIO \
 SeExpr \
 PFM \

@@ -14,7 +14,7 @@ GenericReader.o GenericWriter.o SequenceParsing.o \
 SeExpr.o \
 SeGrain.o \
 SeNoise.o \
-OCIOPluginBase.o GenericOCIO.o $(OCIO_OPENGL_OBJS) \
+GenericOCIO.o $(OCIO_OPENGL_OBJS) \
 ReadEXR.o WriteEXR.o \
 ReadFFmpeg.o FFmpegFile.o WriteFFmpeg.o PixelFormat.o \
 ReadOIIO.o WriteOIIO.o \
@@ -23,12 +23,6 @@ OIIOText.o \
 OIIOResize.o \
 ReadPFM.o WritePFM.o \
 ReadPNG.o WritePNG.o \
-OCIOColorSpace.o \
-OCIODisplay.o \
-OCIOCDLTransform.o \
-OCIOFileTransform.o \
-OCIOLogConvert.o \
-OCIOLookTransform.o \
 
 OCIO_OPENGL_OBJS = GenericOCIOOpenGL.o glsl.o glad.o gladegl.o ofxsOGLUtilities.o
 
@@ -48,12 +42,6 @@ $(TOP_SRCDIR)/FFmpeg/fr.inria.openfx.ReadFFmpeg.png \
 $(TOP_SRCDIR)/FFmpeg/fr.inria.openfx.ReadFFmpeg.svg \
 $(TOP_SRCDIR)/FFmpeg/fr.inria.openfx.WriteFFmpeg.png \
 $(TOP_SRCDIR)/FFmpeg/fr.inria.openfx.WriteFFmpeg.svg \
-$(TOP_SRCDIR)/OCIO/fr.inria.openfx.OCIOCDLTransform.png \
-$(TOP_SRCDIR)/OCIO/fr.inria.openfx.OCIOColorSpace.png \
-$(TOP_SRCDIR)/OCIO/fr.inria.openfx.OCIODisplay.png \
-$(TOP_SRCDIR)/OCIO/fr.inria.openfx.OCIOFileTransform.png \
-$(TOP_SRCDIR)/OCIO/fr.inria.openfx.OCIOLogConvert.png \
-$(TOP_SRCDIR)/OCIO/fr.inria.openfx.OCIOLookTransform.png \
 $(TOP_SRCDIR)/OIIO/fr.inria.openfx.OIIOText.png \
 $(TOP_SRCDIR)/OIIO/fr.inria.openfx.OIIOText.svg \
 $(TOP_SRCDIR)/OIIO/fr.inria.openfx.ReadOIIO.png \
@@ -81,7 +69,6 @@ endif
 VPATH += \
 $(TOP_SRCDIR)/EXR \
 $(TOP_SRCDIR)/FFmpeg \
-$(TOP_SRCDIR)/OCIO \
 $(TOP_SRCDIR)/OIIO \
 $(TOP_SRCDIR)/PFM \
 $(TOP_SRCDIR)/PNG \
@@ -94,7 +81,7 @@ endif
 
 include $(TOP_SRCDIR)/Makefile.master
 
-CXXFLAGS += -I$(TOP_SRCDIR)/EXR -I$(TOP_SRCDIR)/FFmpeg -I$(TOP_SRCDIR)/OIIO -I$(TOP_SRCDIR)/PFM -I$(TOP_SRCDIR)/OCIO -I$(TOP_SRCDIR)/SeExpr -I$(TOP_SRCDIR)/PNG
+CXXFLAGS += -I$(TOP_SRCDIR)/EXR -I$(TOP_SRCDIR)/FFmpeg -I$(TOP_SRCDIR)/OIIO -I$(TOP_SRCDIR)/PFM -I$(TOP_SRCDIR)/SeExpr -I$(TOP_SRCDIR)/PNG
 
 ifeq ($(OS),$(filter $(OS),Linux FreeBSD Darwin))
 CXXFLAGS += -I$(TOP_SRCDIR)/RunScript

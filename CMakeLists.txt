@@ -121,9 +121,6 @@ file(GLOB SUPPORT_SOURCES
 #add_library(Support STATIC )
 #target_compile_definitions(Support PRIVATE OFX_SUPPORTS_OPENGLRENDER OFX_EXTENSIONS_TUTTLE OFX_EXTENSIONS_NUKE OFX_EXTENSIONS_NATRON OFX_EXTENSIONS_VEGAS NOMINMAX)
 
-file(GLOB IO_SOURCES_OPENCOLORIO
-  "OCIO/*.cpp"
-)
 file(GLOB IO_SOURCES_OPENIMAGEIO
   "OIIO/*.cpp"
   "SupportExt/ofxsOGLTextRenderer.cpp"
@@ -157,14 +154,6 @@ file(GLOB IO_SOURCES
   "SupportExt/glad/*.h"
 )
 
-file(GLOB IO_RESOURCES_OPENCOLORIO
-  "OCIO/fr.inria.openfx.OCIOCDLTransform.png"
-  "OCIO/fr.inria.openfx.OCIOColorSpace.png"
-  "OCIO/fr.inria.openfx.OCIODisplay.png"
-  "OCIO/fr.inria.openfx.OCIOFileTransform.png"
-  "OCIO/fr.inria.openfx.OCIOLogConvert.png"
-  "OCIO/fr.inria.openfx.OCIOLookTransform.png"
-)
 file(GLOB IO_RESOURCES_OPENIMAGEIO
   "OIIO/fr.inria.openfx.OIIOResize.png"
   "OIIO/fr.inria.openfx.OIIOResize.svg"
@@ -181,11 +170,6 @@ file(GLOB IO_RESOURCES
   "RunScript/fr.inria.openfx.RunScript.png"
   "RunScript/fr.inria.openfx.RunScript.svg"
 )
-
-if(${OPENCOLORIO_FOUND})
-  list(APPEND IO_RESOURCES ${IO_RESOURCES_OPENCOLORIO})
-  list(APPEND IO_SOURCES ${IO_SOURCES_OPENCOLORIO})
-endif()
 
 if(${OPENIMAGEIO_FOUND})
   list(APPEND IO_RESOURCES ${IO_RESOURCES_OPENIMAGEIO})
@@ -239,7 +223,7 @@ target_link_libraries(IO
 message(STATUS "External library support:")
 
 if(${OPENCOLORIO_FOUND})
-  message(STATUS "  Adding OpenColorIO nodes")
+  message(STATUS "  Adding OpenColorIO support")
   target_compile_definitions(IO PRIVATE OFX_IO_USING_OCIO ${OPENCOLORIO_DEFINITIONS})
   target_include_directories(IO
     PUBLIC
@@ -250,7 +234,7 @@ if(${OPENCOLORIO_FOUND})
       ${OPENCOLORIO_LIBRARIES}
   )
 else()
-  message(STATUS "  Not adding OpenColorIO nodes")
+  message(STATUS "  Not adding OpenColorIO support")
 endif()
 
 if(${OPENEXR_FOUND})
