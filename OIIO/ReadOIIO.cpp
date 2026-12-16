@@ -1150,7 +1150,7 @@ ReadOIIOPlugin::getLayers(const vector<ImageSpec>& subimages,
             }
             if (view.empty() && !layer.empty()) {
                 /// Check if the layer we parsed is in fact not a view name
-                // Note: This code was removed in commit https://github.com/opennucleon/openfx-io/commit/79ac6546e0a1aed7f14fd15fbc3dfd634b91d4c5
+                // Note: This code was removed in commit https://github.com/NatronGitHub/openfx-io/commit/79ac6546e0a1aed7f14fd15fbc3dfd634b91d4c5
                 // but it is necessary to read all views of multiview EXRs such
                 // as https://github.com/openexr/openexr-images/raw/master/MultiView/Balls.exr
                 // see issue https://github.com/NatronGitHub/Natron/issues/429
@@ -3194,7 +3194,7 @@ ReadOIIOPluginFactory::load()
 #if 0
     // hard-coded extensions list
     const char* extensionsl[] = {
-        /*"bmp",*/ // OpenImageIO does not read correctly https://raw.githubusercontent.com/opennucleon/Nucleon-Tests/master/TestImageBMP/input.bmp
+        /*"bmp",*/ // OpenImageIO does not read correctly https://raw.githubusercontent.com/NatronGitHub/Natron-Tests/master/TestImageBMP/input.bmp
         "cin", "dds", "dpx", "f3d", "fits", "hdr",
 #if OIIO_VERSION >= 20100
         "heic", "heif",
@@ -3240,7 +3240,7 @@ ReadOIIOPluginFactory::load()
         "m4v",
         "mpg", // FFmpeg extensions - better supported by ReadFFmpeg
         "gif", // animated GIFs are only supported by FFmpeg
-        "bmp", // OpenImageIO does not read correctly https://raw.githubusercontent.com/opennucleon/Nucleon-Tests/master/TestImageBMP/input.bmp, which is better handled by ImageMagick/ReadMisc from Arena.ofx
+        "bmp", // OpenImageIO does not read correctly https://raw.githubusercontent.com/NatronGitHub/Natron-Tests/master/TestImageBMP/input.bmp, which is better handled by ImageMagick/ReadMisc from Arena.ofx
         NULL
     };
     for (const char* const* e = extensions_blacklist; *e != NULL; ++e) {

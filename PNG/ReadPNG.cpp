@@ -77,7 +77,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 // https://www.w3.org/TR/PNG/#4Concepts.RGBMerging
 // https://www.w3.org/TR/PNG/#4Concepts.Alpha-indexing
 // Issue:
-// https://github.com/opennucleon/openfx-io/issues/24
+// https://github.com/NatronGitHub/openfx-io/issues/24
 
 #define kSupportsRGBA true
 #define kSupportsRGB true
