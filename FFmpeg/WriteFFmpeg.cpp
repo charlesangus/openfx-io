@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -156,7 +156,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
     "If synchronized audio is available as a separate file, encoded with the right codec, it can be easily added to the video using a command like: ffmpeg -i input.mp4 -i input.mp3 -c copy -map 0:0 -map 1:0 output.mp4 (in this example, input.mp4 contains the video, input.mp3 contains the audio, and output.mp4 co,ntains both tracks).\n"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         \
     "This command does not re-encode the video or audio, but simply copies the data from each source file and places it in separate streams in the output."
 
-#define kPluginIdentifier "fr.inria.openfx.WriteFFmpeg"
+#define kPluginIdentifier "io.github.opennucleon.openfx.WriteFFmpeg"
 #define kPluginVersionMajor 1 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 1 // Increment this when you have fixed a bug or made it faster.
 #define kPluginEvaluation 0 // plugin quality from 0 (bad) to 100 (perfect) or -1 if not evaluated
@@ -1546,7 +1546,7 @@ WriteFFmpegPlugin::getColorInfo(AVColorPrimaries* color_primaries,
     assert(_ocio.get());
     _ocio->getOutputColorspace(selection);
     if ((selection.find("sRGB") != string::npos) || // sRGB in nuke-default and blender
-        (selection.find("srgb") != string::npos) || (selection == "sRGB Curve") || // natron
+        (selection.find("srgb") != string::npos) || (selection == "sRGB Curve") || // nucleon
         (selection == "sRGB D65") || // blender-cycles
         (selection == "sRGB (D60 sim.)") || // out_srgbd60sim or "sRGB (D60 sim.)" in aces 1.0.0
         (selection == "out_srgbd60sim") || (selection == "rrt_srgb") || // rrt_srgb in aces
@@ -1554,7 +1554,7 @@ WriteFFmpegPlugin::getColorInfo(AVColorPrimaries* color_primaries,
         *color_primaries = AVCOL_PRI_BT709;
         *color_trc = AVCOL_TRC_IEC61966_2_1; ///< IEC 61966-2-1 (sRGB or sYCC)
     } else if ((selection.find("Rec709") != string::npos) || // Rec709 in nuke-default
-               (selection.find("rec709") != string::npos) || (selection == "Rec 709 Curve") || // natron
+               (selection.find("rec709") != string::npos) || (selection == "Rec 709 Curve") || // nucleon
                (selection == "nuke_rec709") || // nuke_rec709 in blender
                (selection == "Rec.709 - Full") || // aces 1.0.0
                (selection == "out_rec709full") || // aces 1.0.0
@@ -1564,7 +1564,7 @@ WriteFFmpegPlugin::getColorInfo(AVColorPrimaries* color_primaries,
         *color_primaries = AVCOL_PRI_BT709;
         *color_trc = AVCOL_TRC_BT709; ///< also ITU-R BT1361
     } else if ((selection.find("KodakLog") != string::npos) || (selection.find("kodaklog") != string::npos) || (selection.find("Cineon") != string::npos) || // Cineon in nuke-default, blender
-               (selection.find("cineon") != string::npos) || (selection == "Cineon Log Curve") || // natron
+               (selection.find("cineon") != string::npos) || (selection == "Cineon Log Curve") || // nucleon
                (selection == "REDlogFilm") || // REDlogFilm in aces 1.0.0
                (selection == "adx10") || (selection == "lg10") || // lg10 in spi-vfx and blender
                (selection == "lm10") || (selection == "lgf")) {
@@ -1574,14 +1574,14 @@ WriteFFmpegPlugin::getColorInfo(AVColorPrimaries* color_primaries,
                (selection == "vd10") || (selection == "vd16") || (selection == "VD16")) { // VD16 in blender
         *color_primaries = AVCOL_PRI_BT709;
         *color_trc = AVCOL_TRC_GAMMA22; ///< also ITU-R BT470M / ITU-R BT1700 625 PAL & SECAM
-    } else if ((selection.find("linear") != string::npos) || (selection.find("Linear") != string::npos) || (selection == "Linear sRGB / REC.709 D65") || // natron
+    } else if ((selection.find("linear") != string::npos) || (selection.find("Linear") != string::npos) || (selection == "Linear sRGB / REC.709 D65") || // nucleon
                (selection == "ACES2065-1") || // ACES2065-1 in aces 1.0.0
                (selection == "aces") || // aces in aces
                (selection == "lnf") || // lnf, ln16 in spi-anim and spi-vfx
                (selection == "ln16")) {
         *color_primaries = AVCOL_PRI_BT709;
         *color_trc = AVCOL_TRC_LINEAR;
-    } else if ((selection.find("Rec2020") != string::npos) || (selection == "Rec 2020 12 Bit Curve") || // natron
+    } else if ((selection.find("Rec2020") != string::npos) || (selection == "Rec 2020 12 Bit Curve") || // nucleon
                (selection == "aces") || // aces in aces
                (selection == "lnf") || // lnf, ln16 in spi-anim and spi-vfx
                (selection == "ln16")) {

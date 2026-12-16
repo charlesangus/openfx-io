@@ -1,5 +1,5 @@
 # ***** BEGIN LICENSE BLOCK *****
-# This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+# This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
 # (C) 2018-2021 The Natron Developers
 # (C) 2013-2018 INRIA
 #
@@ -119,7 +119,7 @@ file(GLOB SUPPORT_SOURCES
 )
 
 #add_library(Support STATIC )
-#target_compile_definitions(Support PRIVATE OFX_SUPPORTS_OPENGLRENDER OFX_EXTENSIONS_TUTTLE OFX_EXTENSIONS_NUKE OFX_EXTENSIONS_NATRON OFX_EXTENSIONS_VEGAS NOMINMAX)
+#target_compile_definitions(Support PRIVATE OFX_SUPPORTS_OPENGLRENDER OFX_EXTENSIONS_TUTTLE OFX_EXTENSIONS_NUKE OFX_EXTENSIONS_NUCLEON OFX_EXTENSIONS_VEGAS NOMINMAX)
 
 file(GLOB IO_SOURCES_OPENIMAGEIO
   "OIIO/*.cpp"
@@ -155,20 +155,20 @@ file(GLOB IO_SOURCES
 )
 
 file(GLOB IO_RESOURCES_OPENIMAGEIO
-  "OIIO/fr.inria.openfx.OIIOResize.png"
-  "OIIO/fr.inria.openfx.OIIOResize.svg"
-  "OIIO/fr.inria.openfx.OIIOText.png"
-  "OIIO/fr.inria.openfx.OIIOText.svg"
+  "OIIO/io.github.opennucleon.openfx.OIIOResize.png"
+  "OIIO/io.github.opennucleon.openfx.OIIOResize.svg"
+  "OIIO/io.github.opennucleon.openfx.OIIOText.png"
+  "OIIO/io.github.opennucleon.openfx.OIIOText.svg"
 )
 file(GLOB IO_RESOURCES_SEEXPR
-  "SeExpr/fr.inria.openfx.SeExpr.png"
-  "SeExpr/fr.inria.openfx.SeExpr.svg"
-  "SeExpr/fr.inria.openfx.SeExprSimple.png"
-  "SeExpr/fr.inria.openfx.SeExprSimple.svg"
+  "SeExpr/io.github.opennucleon.openfx.SeExpr.png"
+  "SeExpr/io.github.opennucleon.openfx.SeExpr.svg"
+  "SeExpr/io.github.opennucleon.openfx.SeExprSimple.png"
+  "SeExpr/io.github.opennucleon.openfx.SeExprSimple.svg"
 )
 file(GLOB IO_RESOURCES
-  "RunScript/fr.inria.openfx.RunScript.png"
-  "RunScript/fr.inria.openfx.RunScript.svg"
+  "RunScript/io.github.opennucleon.openfx.RunScript.png"
+  "RunScript/io.github.opennucleon.openfx.RunScript.svg"
 )
 
 if(${OPENIMAGEIO_FOUND})
@@ -207,7 +207,7 @@ target_compile_definitions(IO
   PRIVATE
     OFX_EXTENSIONS_VEGAS
     OFX_EXTENSIONS_NUKE
-    OFX_EXTENSIONS_NATRON
+    OFX_EXTENSIONS_NUCLEON
     OFX_EXTENSIONS_TUTTLE
     OFX_SUPPORTS_OPENGLRENDER
     NOMINMAX)

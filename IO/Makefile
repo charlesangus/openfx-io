@@ -34,36 +34,36 @@ PLUGINNAME = IO
 
 # ls */*png */*svg|sed -e 's!^!../!' -e 's!$! \\!'|sort
 RESOURCES = \
-$(TOP_SRCDIR)/EXR/fr.inria.openfx.ReadEXR.png \
-$(TOP_SRCDIR)/EXR/fr.inria.openfx.ReadEXR.svg \
-$(TOP_SRCDIR)/EXR/fr.inria.openfx.WriteEXR.png \
-$(TOP_SRCDIR)/EXR/fr.inria.openfx.WriteEXR.svg \
-$(TOP_SRCDIR)/FFmpeg/fr.inria.openfx.ReadFFmpeg.png \
-$(TOP_SRCDIR)/FFmpeg/fr.inria.openfx.ReadFFmpeg.svg \
-$(TOP_SRCDIR)/FFmpeg/fr.inria.openfx.WriteFFmpeg.png \
-$(TOP_SRCDIR)/FFmpeg/fr.inria.openfx.WriteFFmpeg.svg \
-$(TOP_SRCDIR)/OIIO/fr.inria.openfx.OIIOText.png \
-$(TOP_SRCDIR)/OIIO/fr.inria.openfx.OIIOText.svg \
-$(TOP_SRCDIR)/OIIO/fr.inria.openfx.ReadOIIO.png \
-$(TOP_SRCDIR)/OIIO/fr.inria.openfx.ReadOIIO.svg \
-$(TOP_SRCDIR)/OIIO/fr.inria.openfx.OIIOResize.png \
-$(TOP_SRCDIR)/OIIO/fr.inria.openfx.OIIOResize.svg \
-$(TOP_SRCDIR)/SeExpr/fr.inria.openfx.SeExpr.png \
-$(TOP_SRCDIR)/SeExpr/fr.inria.openfx.SeExpr.svg \
-$(TOP_SRCDIR)/OIIO/fr.inria.openfx.WriteOIIO.png \
-$(TOP_SRCDIR)/OIIO/fr.inria.openfx.WriteOIIO.svg \
-$(TOP_SRCDIR)/PFM/fr.inria.openfx.ReadPFM.png \
-$(TOP_SRCDIR)/PFM/fr.inria.openfx.ReadPFM.svg \
-$(TOP_SRCDIR)/PFM/fr.inria.openfx.WritePFM.png \
-$(TOP_SRCDIR)/PFM/fr.inria.openfx.WritePFM.svg \
-$(TOP_SRCDIR)/PNG/fr.inria.openfx.ReadPNG.png \
-$(TOP_SRCDIR)/PNG/fr.inria.openfx.ReadPNG.svg \
-$(TOP_SRCDIR)/PNG/fr.inria.openfx.WritePNG.png \
-$(TOP_SRCDIR)/PNG/fr.inria.openfx.WritePNG.svg
+$(TOP_SRCDIR)/EXR/io.github.opennucleon.openfx.ReadEXR.png \
+$(TOP_SRCDIR)/EXR/io.github.opennucleon.openfx.ReadEXR.svg \
+$(TOP_SRCDIR)/EXR/io.github.opennucleon.openfx.WriteEXR.png \
+$(TOP_SRCDIR)/EXR/io.github.opennucleon.openfx.WriteEXR.svg \
+$(TOP_SRCDIR)/FFmpeg/io.github.opennucleon.openfx.ReadFFmpeg.png \
+$(TOP_SRCDIR)/FFmpeg/io.github.opennucleon.openfx.ReadFFmpeg.svg \
+$(TOP_SRCDIR)/FFmpeg/io.github.opennucleon.openfx.WriteFFmpeg.png \
+$(TOP_SRCDIR)/FFmpeg/io.github.opennucleon.openfx.WriteFFmpeg.svg \
+$(TOP_SRCDIR)/OIIO/io.github.opennucleon.openfx.OIIOText.png \
+$(TOP_SRCDIR)/OIIO/io.github.opennucleon.openfx.OIIOText.svg \
+$(TOP_SRCDIR)/OIIO/io.github.opennucleon.openfx.ReadOIIO.png \
+$(TOP_SRCDIR)/OIIO/io.github.opennucleon.openfx.ReadOIIO.svg \
+$(TOP_SRCDIR)/OIIO/io.github.opennucleon.openfx.OIIOResize.png \
+$(TOP_SRCDIR)/OIIO/io.github.opennucleon.openfx.OIIOResize.svg \
+$(TOP_SRCDIR)/SeExpr/io.github.opennucleon.openfx.SeExpr.png \
+$(TOP_SRCDIR)/SeExpr/io.github.opennucleon.openfx.SeExpr.svg \
+$(TOP_SRCDIR)/OIIO/io.github.opennucleon.openfx.WriteOIIO.png \
+$(TOP_SRCDIR)/OIIO/io.github.opennucleon.openfx.WriteOIIO.svg \
+$(TOP_SRCDIR)/PFM/io.github.opennucleon.openfx.ReadPFM.png \
+$(TOP_SRCDIR)/PFM/io.github.opennucleon.openfx.ReadPFM.svg \
+$(TOP_SRCDIR)/PFM/io.github.opennucleon.openfx.WritePFM.png \
+$(TOP_SRCDIR)/PFM/io.github.opennucleon.openfx.WritePFM.svg \
+$(TOP_SRCDIR)/PNG/io.github.opennucleon.openfx.ReadPNG.png \
+$(TOP_SRCDIR)/PNG/io.github.opennucleon.openfx.ReadPNG.svg \
+$(TOP_SRCDIR)/PNG/io.github.opennucleon.openfx.WritePNG.png \
+$(TOP_SRCDIR)/PNG/io.github.opennucleon.openfx.WritePNG.svg
 
 ifeq ($(OS),$(filter $(OS),Linux FreeBSD Darwin))
-RESOURCES += ../RunScript/fr.inria.openfx.RunScript.png \
-             ../RunScript/fr.inria.openfx.RunScript.svg 
+RESOURCES += ../RunScript/io.github.opennucleon.openfx.RunScript.png \
+             ../RunScript/io.github.opennucleon.openfx.RunScript.svg 
 endif
 
 VPATH += \

@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -83,7 +83,7 @@ NAMESPACE_OFX_IO_ENTER
 #define kParamOverwrite "overwrite"
 #define kParamOverwriteLabelAndHint "Overwrite", "Overwrite existing files when rendering."
 
-#define kParamOutputFormat kNatronParamFormatChoice
+#define kParamOutputFormat kNucleonParamFormatChoice
 #define kParamOutputFormatLabel "Format"
 #define kParamOutputFormatHint \
     "The output format to render"
@@ -101,9 +101,9 @@ enum FormatTypeEnum {
     eFormatTypeFixed,
 };
 
-#define kParamFormatSize kNatronParamFormatSize
+#define kParamFormatSize kNucleonParamFormatSize
 
-#define kParamFormatPar kNatronParamFormatPar
+#define kParamFormatPar kNucleonParamFormatPar
 
 #define kParamFrameRange "frameRange"
 #define kParamFrameRangeLabel "Frame Range"
@@ -153,8 +153,8 @@ enum FormatTypeEnum {
 #define kParamOutputSpaceSet "ocioOutputSpaceSet" // was the output colorspace set by user?
 #endif
 
-static bool gHostIsNatron = false;
-static bool gHostIsNatronVersion3OrGreater = false;
+static bool gHostIsNucleon = false;
+static bool gHostIsNucleonVersion3OrGreater = false;
 static bool gHostIsMultiPlanar = false;
 static bool gHostIsMultiView = false;
 
@@ -217,15 +217,15 @@ GenericWriterPlugin::GenericWriterPlugin(OfxImageEffectHandle handle,
         _clipToRoD = fetchBooleanParam(kParamClipToRoD);
     }
 
-    if (gHostIsNatron) {
-        _sublabel = fetchStringParam(kNatronOfxParamStringSublabelName);
+    if (gHostIsNucleon) {
+        _sublabel = fetchStringParam(kNucleonOfxParamStringSublabelName);
         assert(_sublabel);
     }
 
-    _processChannels[0] = fetchBooleanParam(kNatronOfxParamProcessR);
-    _processChannels[1] = fetchBooleanParam(kNatronOfxParamProcessG);
-    _processChannels[2] = fetchBooleanParam(kNatronOfxParamProcessB);
-    _processChannels[3] = fetchBooleanParam(kNatronOfxParamProcessA);
+    _processChannels[0] = fetchBooleanParam(kNucleonOfxParamProcessR);
+    _processChannels[1] = fetchBooleanParam(kNucleonOfxParamProcessG);
+    _processChannels[2] = fetchBooleanParam(kNucleonOfxParamProcessB);
+    _processChannels[3] = fetchBooleanParam(kNucleonOfxParamProcessA);
     _outputComponents = fetchChoiceParam(kParamOutputComponents);
     assert(_processChannels[0] && _processChannels[1] && _processChannels[2] && _processChannels[3] && _outputComponents);
 
@@ -284,7 +284,7 @@ GenericWriterPlugin::~GenericWriterPlugin()
 void
 GenericWriterPlugin::restoreStateFromParams()
 {
-    // Natron explicitly set the value of filename before instantiating a Writer.
+    // Nucleon explicitly set the value of filename before instantiating a Writer.
     // We need to know if all parameters were setup already and we are just loading a project
     // or if we are creating a new Writer from scratch and need toa djust parameters.
     bool writerExisted = _guessedParams->getValue();
@@ -2058,7 +2058,7 @@ GenericWriterPlugin::changedClip(const InstanceChangedArgs& args,
         double fps = _inputClip->getFrameRate();
         setOutputFrameRate(fps);
     } else if (clipName == kOfxImageEffectOutputClipName) {
-        // Natron 3 calls changedClip on the output clip when metadata are changed. This is because
+        // Nucleon 3 calls changedClip on the output clip when metadata are changed. This is because
         // the getClipPreferences action is used to pull values its results are cached.
         refreshRGBAParamsFromOutputComponents();
     }
@@ -2115,7 +2115,7 @@ GenericWriterPlugin::getClipPreferences(ClipPreferencesSetter& clipPreferences)
         assert(index >= 0 && index < (int)_outputComponentsTable.size());
         PixelComponentEnum comps = _outputComponentsTable[index];
 
-        if (!gHostIsNatronVersion3OrGreater) {
+        if (!gHostIsNucleonVersion3OrGreater) {
             refreshRGBAParamsFromOutputComponents();
         }
 
@@ -2239,7 +2239,7 @@ GenericWriterDescribe(ImageEffectDescriptor& desc,
     }
 #endif
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone); // we have our own channel selector
 #endif
 }
@@ -2260,9 +2260,9 @@ GenericWriterDescribeInContextBegin(ImageEffectDescriptor& desc,
                                     const char* outputSpaceNameDefault,
                                     bool supportsDisplayWindow)
 {
-    gHostIsNatron = (getImageEffectHostDescription()->isNatron);
-    if (gHostIsNatron) {
-        gHostIsNatronVersion3OrGreater = getImageEffectHostDescription()->versionMajor >= 3;
+    gHostIsNucleon = (getImageEffectHostDescription()->isNucleon);
+    if (gHostIsNucleon) {
+        gHostIsNucleonVersion3OrGreater = getImageEffectHostDescription()->versionMajor >= 3;
     }
 
     // create the mandated source clip
@@ -2276,8 +2276,8 @@ GenericWriterDescribeInContextBegin(ImageEffectDescriptor& desc,
     if (supportsAlpha) {
         srcClip->addSupportedComponent(ePixelComponentAlpha);
     }
-#ifdef OFX_EXTENSIONS_NATRON
-    if (supportsXY && gHostIsNatron) {
+#ifdef OFX_EXTENSIONS_NUCLEON
+    if (supportsXY && gHostIsNucleon) {
         srcClip->addSupportedComponent(ePixelComponentXY);
     }
 #endif
@@ -2294,8 +2294,8 @@ GenericWriterDescribeInContextBegin(ImageEffectDescriptor& desc,
     if (supportsAlpha) {
         dstClip->addSupportedComponent(ePixelComponentAlpha);
     }
-#ifdef OFX_EXTENSIONS_NATRON
-    if (supportsXY && gHostIsNatron) {
+#ifdef OFX_EXTENSIONS_NUCLEON
+    if (supportsXY && gHostIsNucleon) {
         dstClip->addSupportedComponent(ePixelComponentXY);
     }
 #endif
@@ -2327,8 +2327,8 @@ GenericWriterDescribeInContextBegin(ImageEffectDescriptor& desc,
     }
 
     {
-        BooleanParamDescriptor* param = desc.defineBooleanParam(kNatronOfxParamProcessR);
-        param->setLabel(kNatronOfxParamProcessRLabel);
+        BooleanParamDescriptor* param = desc.defineBooleanParam(kNucleonOfxParamProcessR);
+        param->setLabel(kNucleonOfxParamProcessRLabel);
         param->setHint(kParamProcessHint);
         param->setDefault(true);
         param->setLayoutHint(eLayoutHintNoNewLine, 1);
@@ -2337,8 +2337,8 @@ GenericWriterDescribeInContextBegin(ImageEffectDescriptor& desc,
         }
     }
     {
-        BooleanParamDescriptor* param = desc.defineBooleanParam(kNatronOfxParamProcessG);
-        param->setLabel(kNatronOfxParamProcessGLabel);
+        BooleanParamDescriptor* param = desc.defineBooleanParam(kNucleonOfxParamProcessG);
+        param->setLabel(kNucleonOfxParamProcessGLabel);
         param->setHint(kParamProcessHint);
         param->setDefault(true);
         param->setLayoutHint(eLayoutHintNoNewLine, 1);
@@ -2347,8 +2347,8 @@ GenericWriterDescribeInContextBegin(ImageEffectDescriptor& desc,
         }
     }
     {
-        BooleanParamDescriptor* param = desc.defineBooleanParam(kNatronOfxParamProcessB);
-        param->setLabel(kNatronOfxParamProcessBLabel);
+        BooleanParamDescriptor* param = desc.defineBooleanParam(kNucleonOfxParamProcessB);
+        param->setLabel(kNucleonOfxParamProcessBLabel);
         param->setHint(kParamProcessHint);
         param->setDefault(true);
         param->setLayoutHint(eLayoutHintNoNewLine, 1);
@@ -2357,8 +2357,8 @@ GenericWriterDescribeInContextBegin(ImageEffectDescriptor& desc,
         }
     }
     {
-        BooleanParamDescriptor* param = desc.defineBooleanParam(kNatronOfxParamProcessA);
-        param->setLabel(kNatronOfxParamProcessALabel);
+        BooleanParamDescriptor* param = desc.defineBooleanParam(kNucleonOfxParamProcessA);
+        param->setLabel(kNucleonOfxParamProcessALabel);
         param->setHint(kParamProcessHint);
         param->setDefault(true);
         if (page) {
@@ -2594,8 +2594,8 @@ GenericWriterDescribeInContextBegin(ImageEffectDescriptor& desc,
     }
 
     // sublabel
-    if (gHostIsNatron) {
-        StringParamDescriptor* param = desc.defineStringParam(kNatronOfxParamStringSublabelName);
+    if (gHostIsNucleon) {
+        StringParamDescriptor* param = desc.defineStringParam(kNucleonOfxParamStringSublabelName);
         param->setIsSecretAndDisabled(true); // always secret
         param->setIsPersistent(false);
         param->setEvaluateOnChange(false);

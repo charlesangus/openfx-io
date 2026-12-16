@@ -5,10 +5,10 @@ PLUGINOBJECTS = \
 PLUGINNAME = PNG
 
 RESOURCES = \
-fr.inria.openfx.ReadPNG.png \
-fr.inria.openfx.ReadPNG.svg \
-fr.inria.openfx.WritePNG.png \
-fr.inria.openfx.WritePNG.svg
+io.github.opennucleon.openfx.ReadPNG.png \
+io.github.opennucleon.openfx.ReadPNG.svg \
+io.github.opennucleon.openfx.WritePNG.png \
+io.github.opennucleon.openfx.WritePNG.svg
 
 TOP_SRCDIR = ..
 include $(TOP_SRCDIR)/Makefile.master

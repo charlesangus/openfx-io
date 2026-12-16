@@ -4,7 +4,7 @@ ofxsOGLTextRenderer.o ofxsOGLFontData.o \
 SeExpr.o SeNoise.o SeGrain.o \
 
 PLUGINNAME = SeExpr
-RESOURCES = fr.inria.openfx.SeExpr.png fr.inria.openfx.SeExpr.svg fr.inria.openfx.SeExprSimple.png fr.inria.openfx.SeExprSimple.svg
+RESOURCES = io.github.opennucleon.openfx.SeExpr.png io.github.opennucleon.openfx.SeExpr.svg io.github.opennucleon.openfx.SeExprSimple.png io.github.opennucleon.openfx.SeExprSimple.svg
 
 TOP_SRCDIR = ..
 include $(TOP_SRCDIR)/Makefile.master

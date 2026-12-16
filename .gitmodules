@@ -1,9 +1,9 @@
 [submodule "openfx"]
 	path = openfx
-	url = https://github.com/NatronGitHub/openfx.git
+	url = https://github.com/charlesangus/openfx-natron.git
 [submodule "IOSupport/SequenceParsing"]
 	path = IOSupport/SequenceParsing
-	url = https://github.com/NatronGitHub/SequenceParsing
+	url = https://github.com/charlesangus/SequenceParsing.git
 [submodule "SupportExt"]
 	path = SupportExt
 	url = https://github.com/charlesangus/openfx-supportext.git

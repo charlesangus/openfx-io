@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -61,16 +61,16 @@ typedef OCIO_SHARED_PTR<OpenGLBuilder> OpenGLBuilderRcPtr;
 
 #include "IOUtility.h"
 
-// These come from ofxColour.h (OFX 1.5) and Natron's ofxNatron.h; they are
+// These come from ofxColour.h (OFX 1.5) and Nucleon's ofxNucleon.h; they are
 // repeated here so the plugins still build against the older bundled headers.
 #ifndef kOfxImageEffectPropOCIOConfig
 #define kOfxImageEffectPropOCIOConfig "OfxImageEffectPropOCIOConfig"
 #endif
-#ifndef NatronOfxImageEffectPropOCIOWorkingColourspace
-#define NatronOfxImageEffectPropOCIOWorkingColourspace "NatronOfxImageEffectPropOCIOWorkingColourspace"
+#ifndef NucleonOfxImageEffectPropOCIOWorkingColourspace
+#define NucleonOfxImageEffectPropOCIOWorkingColourspace "NucleonOfxImageEffectPropOCIOWorkingColourspace"
 #endif
-#ifndef NatronOfxImageEffectPropOCIOFileColourspaces
-#define NatronOfxImageEffectPropOCIOFileColourspaces "NatronOfxImageEffectPropOCIOFileColourspaces"
+#ifndef NucleonOfxImageEffectPropOCIOFileColourspaces
+#define NucleonOfxImageEffectPropOCIOFileColourspaces "NucleonOfxImageEffectPropOCIOFileColourspaces"
 #endif
 
 NAMESPACE_OFX_ENTER

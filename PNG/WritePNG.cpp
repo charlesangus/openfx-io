@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -51,7 +51,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kPluginName "WritePNG"
 #define kPluginGrouping "Image/Writers"
 #define kPluginDescription "Write PNG files."
-#define kPluginIdentifier "fr.inria.openfx.WritePNG"
+#define kPluginIdentifier "io.github.opennucleon.openfx.WritePNG"
 #define kPluginVersionMajor 1 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 0 // Increment this when you have fixed a bug or made it faster.
 #define kPluginEvaluation 92 // plugin quality from 0 (bad) to 100 (perfect) or -1 if not evaluated. Better than WriteOIIO
@@ -832,7 +832,7 @@ WritePNGPlugin::onOutputFileChanged(const string& /*filename*/,
         case ePNGBitDepthUByte: {
             // use sRGB for PNG
             if (_ocio->hasColorspace("sRGB")) {
-                // nuke-default, blender, natron
+                // nuke-default, blender, nucleon
                 _ocio->setOutputColorspace("sRGB");
             } else if (_ocio->hasColorspace("sRGB D65")) {
                 // blender-cycles

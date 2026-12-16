@@ -1,4 +1,4 @@
-openfx-io [![GPL2 License](http://img.shields.io/:license-gpl2-blue.svg?style=flat-square)](https://github.com/NatronGitHub/openfx-io/blob/master/LICENSE) [![Open Hub](https://www.openhub.net/p/openfx-io/widgets/project_thin_badge?format=gif&ref=Thin+badge)](https://www.openhub.net/p/openfx-io?ref=Thin+badge) [![Build Status](https://api.travis-ci.org/NatronGitHub/openfx-io.png?branch=master)](https://travis-ci.org/NatronGitHub/openfx-io) [![Build status](https://ci.appveyor.com/api/projects/status/rnc35ji6mcwvpbip?svg=true)](https://ci.appveyor.com/project/NatronGitHub/openfx-io)
+openfx-io [![GPL2 License](http://img.shields.io/:license-gpl2-blue.svg?style=flat-square)](https://github.com/opennucleon/openfx-io/blob/master/LICENSE) [![Open Hub](https://www.openhub.net/p/openfx-io/widgets/project_thin_badge?format=gif&ref=Thin+badge)](https://www.openhub.net/p/openfx-io?ref=Thin+badge) [![Build Status](https://api.travis-ci.org/opennucleon/openfx-io.png?branch=master)](https://travis-ci.org/opennucleon/openfx-io) [![Build status](https://ci.appveyor.com/api/projects/status/rnc35ji6mcwvpbip?svg=true)](https://ci.appveyor.com/project/opennucleon/openfx-io)
 =========
 
 A set of Readers/Writers plugins written using the OpenFX standard.
@@ -27,7 +27,7 @@ along with openfx-io.  If not, see <http://www.gnu.org/licenses/gpl-2.0.html>
 
 To fetch the latest sources from github, execute the following commands:
 
-    git clone https://github.com/NatronGitHub/openfx-io.git
+    git clone https://github.com/opennucleon/openfx-io.git
     cd openfx-io
     git submodule update -i --recursive
 

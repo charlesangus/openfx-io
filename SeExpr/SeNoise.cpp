@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -258,7 +258,7 @@ enum VoronoiTypeEnum {
 
 #define kGroupColor "colorGroup"
 
-static bool gHostIsNatron = false;
+static bool gHostIsNucleon = false;
 
 class SeNoiseProcessorBase
     : public ImageProcessor {
@@ -605,10 +605,10 @@ public:
         _maskInvert = fetchBooleanParam(kParamMaskInvert);
         assert(_mix && _maskInvert);
 
-        _processR = fetchBooleanParam(kNatronOfxParamProcessR);
-        _processG = fetchBooleanParam(kNatronOfxParamProcessG);
-        _processB = fetchBooleanParam(kNatronOfxParamProcessB);
-        _processA = fetchBooleanParam(kNatronOfxParamProcessA);
+        _processR = fetchBooleanParam(kNucleonOfxParamProcessR);
+        _processG = fetchBooleanParam(kNucleonOfxParamProcessG);
+        _processB = fetchBooleanParam(kNucleonOfxParamProcessB);
+        _processA = fetchBooleanParam(kNucleonOfxParamProcessA);
         assert(_processR && _processG && _processB && _processA);
         _replace = fetchBooleanParam(kParamReplace);
         assert(_replace);
@@ -1166,19 +1166,19 @@ void
 SeNoisePlugin::changedParam(const InstanceChangedArgs& args,
                             const string& paramName)
 {
-    if (gHostIsNatron && (paramName == kPageTransform) && (args.reason == eChangeUserEdit)) {
+    if (gHostIsNucleon && (paramName == kPageTransform) && (args.reason == eChangeUserEdit)) {
         bool isOpen = _pageTransform->getIsEnable() && !_pageTransform->getIsSecret();
         // DBG(std::printf("kPageTransform=%d\n",(int)isOpen));
         _transformInteractOpen->setValue(isOpen);
-    } else if (!gHostIsNatron && (paramName == kGroupTransform) && (args.reason == eChangeUserEdit)) {
+    } else if (!gHostIsNucleon && (paramName == kGroupTransform) && (args.reason == eChangeUserEdit)) {
         // we have to track the group state by ourselves:
         // as per the specs, getIsOpen() only returns the initial state
         _transformInteractOpen->setValue(!_transformInteractOpen->getValue());
-    } else if (gHostIsNatron && (paramName == kPageColor) && (args.reason == eChangeUserEdit)) {
+    } else if (gHostIsNucleon && (paramName == kPageColor) && (args.reason == eChangeUserEdit)) {
         bool isOpen = _pageColor->getIsEnable() && !_pageColor->getIsSecret();
         // DBG(std::printf("kPageColor=%d\n",(int)isOpen));
         _rampInteractOpen->setValue(isOpen);
-    } else if (!gHostIsNatron && (paramName == kGroupColor) && (args.reason == eChangeUserEdit)) {
+    } else if (!gHostIsNucleon && (paramName == kGroupColor) && (args.reason == eChangeUserEdit)) {
         // we have to track the group state by ourselves:
         // as per the specs, getIsOpen() only returns the initial state
         _rampInteractOpen->setValue(!_rampInteractOpen->getValue());
@@ -1267,7 +1267,7 @@ SeNoisePluginFactory::describe(ImageEffectDescriptor& desc)
     desc.setRenderThreadSafety(kRenderThreadSafety);
     desc.setOverlayInteractDescriptor(new SeNoiseOverlayDescriptor);
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone); // we have our own channel selector
 #endif
     // std::cout << "describe! OK\n";
@@ -1277,7 +1277,7 @@ void
 SeNoisePluginFactory::describeInContext(ImageEffectDescriptor& desc,
                                         ContextEnum context)
 {
-    gHostIsNatron = (getImageEffectHostDescription()->isNatron);
+    gHostIsNucleon = (getImageEffectHostDescription()->isNucleon);
 
     // std::cout << "describeInContext!\n";
     //  Source clip only in the filter context
@@ -1313,9 +1313,9 @@ SeNoisePluginFactory::describeInContext(ImageEffectDescriptor& desc,
     PageParamDescriptor* page = desc.definePageParam("Controls");
 
     {
-        BooleanParamDescriptor* param = desc.defineBooleanParam(kNatronOfxParamProcessR);
-        param->setLabel(kNatronOfxParamProcessRLabel);
-        param->setHint(kNatronOfxParamProcessRHint);
+        BooleanParamDescriptor* param = desc.defineBooleanParam(kNucleonOfxParamProcessR);
+        param->setLabel(kNucleonOfxParamProcessRLabel);
+        param->setHint(kNucleonOfxParamProcessRHint);
         param->setDefault(true);
         param->setLayoutHint(eLayoutHintNoNewLine, 1);
         if (page) {
@@ -1323,9 +1323,9 @@ SeNoisePluginFactory::describeInContext(ImageEffectDescriptor& desc,
         }
     }
     {
-        BooleanParamDescriptor* param = desc.defineBooleanParam(kNatronOfxParamProcessG);
-        param->setLabel(kNatronOfxParamProcessGLabel);
-        param->setHint(kNatronOfxParamProcessGHint);
+        BooleanParamDescriptor* param = desc.defineBooleanParam(kNucleonOfxParamProcessG);
+        param->setLabel(kNucleonOfxParamProcessGLabel);
+        param->setHint(kNucleonOfxParamProcessGHint);
         param->setDefault(true);
         param->setLayoutHint(eLayoutHintNoNewLine, 1);
         if (page) {
@@ -1333,9 +1333,9 @@ SeNoisePluginFactory::describeInContext(ImageEffectDescriptor& desc,
         }
     }
     {
-        BooleanParamDescriptor* param = desc.defineBooleanParam(kNatronOfxParamProcessB);
-        param->setLabel(kNatronOfxParamProcessBLabel);
-        param->setHint(kNatronOfxParamProcessBHint);
+        BooleanParamDescriptor* param = desc.defineBooleanParam(kNucleonOfxParamProcessB);
+        param->setLabel(kNucleonOfxParamProcessBLabel);
+        param->setHint(kNucleonOfxParamProcessBHint);
         param->setDefault(true);
         param->setLayoutHint(eLayoutHintNoNewLine, 1);
         if (page) {
@@ -1343,9 +1343,9 @@ SeNoisePluginFactory::describeInContext(ImageEffectDescriptor& desc,
         }
     }
     {
-        BooleanParamDescriptor* param = desc.defineBooleanParam(kNatronOfxParamProcessA);
-        param->setLabel(kNatronOfxParamProcessALabel);
-        param->setHint(kNatronOfxParamProcessAHint);
+        BooleanParamDescriptor* param = desc.defineBooleanParam(kNucleonOfxParamProcessA);
+        param->setLabel(kNucleonOfxParamProcessALabel);
+        param->setHint(kNucleonOfxParamProcessAHint);
         param->setDefault(true);
         param->setLayoutHint(eLayoutHintNoNewLine, 1);
         if (page) {
@@ -1527,14 +1527,14 @@ SeNoisePluginFactory::describeInContext(ImageEffectDescriptor& desc,
     }
     {
         PageParamDescriptor* subpage = page;
-        if (gHostIsNatron) {
+        if (gHostIsNucleon) {
             subpage = desc.definePageParam(kPageTransform);
             subpage->setLabel(kPageTransformLabel);
             subpage->setHint(kPageTransformHint);
         }
         GroupParamDescriptor* group = NULL;
-        if (!gHostIsNatron) {
-            // Natron makes separate tabs for each parameter page,
+        if (!gHostIsNucleon) {
+            // Nucleon makes separate tabs for each parameter page,
             // but we have to use a group for Nuke and possibly others
             group = desc.defineGroupParam(kGroupTransform);
             group->setLabel(kPageTransformLabel);
@@ -1579,14 +1579,14 @@ SeNoisePluginFactory::describeInContext(ImageEffectDescriptor& desc,
     }
     {
         PageParamDescriptor* subpage = page;
-        if (gHostIsNatron) {
+        if (gHostIsNucleon) {
             subpage = desc.definePageParam(kPageColor);
             subpage->setLabel(kPageColorLabel);
             subpage->setHint(kPageColorHint);
         }
         GroupParamDescriptor* group = NULL;
-        if (!gHostIsNatron) {
-            // Natron makes separate tabs for each parameter page,
+        if (!gHostIsNucleon) {
+            // Nucleon makes separate tabs for each parameter page,
             // but we have to use a group for Nuke and possibly others
             group = desc.defineGroupParam(kGroupColor);
             group->setLabel(kPageColorLabel);

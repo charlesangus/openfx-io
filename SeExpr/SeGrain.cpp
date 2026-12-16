@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -231,7 +231,7 @@ static struct PresetStruct gPresets[NUMPRESETS] = {
 #define kParamIntensityMinimumHint "Minimum black level."
 #define kParamIntensityMinimumDefault 0., 0., 0.
 
-static bool gHostIsNatron = false;
+static bool gHostIsNucleon = false;
 
 class SeGrainProcessorBase
     : public ImageProcessor {
@@ -424,7 +424,7 @@ public:
         _intensityBlack = fetchRGBParam(kParamIntensityBlack);
         _intensityMinimum = fetchRGBParam(kParamIntensityMinimum);
         assert(_seed && _staticSeed && _presets && _sizeAll && _size[0] && _size[1] && _size[2] && _irregularity[0] && _irregularity[1] && _irregularity[2] && _intensity[0] && _intensity[1] && _intensity[2] && _colorCorr && _intensityBlack && _intensityMinimum);
-        _sublabel = fetchStringParam(kNatronOfxParamStringSublabelName);
+        _sublabel = fetchStringParam(kNucleonOfxParamStringSublabelName);
         assert(_sublabel);
 
         int preset;
@@ -735,7 +735,7 @@ SeGrainPluginFactory::describe(ImageEffectDescriptor& desc)
     desc.setRenderThreadSafety(kRenderThreadSafety);
     desc.setOverlayInteractDescriptor(new SeGrainOverlayDescriptor);
 
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone); // we have our own channel selector
 #endif
     // std::cout << "describe! OK\n";
@@ -745,7 +745,7 @@ void
 SeGrainPluginFactory::describeInContext(ImageEffectDescriptor& desc,
                                         ContextEnum context)
 {
-    gHostIsNatron = (getImageEffectHostDescription()->isNatron);
+    gHostIsNucleon = (getImageEffectHostDescription()->isNucleon);
 
     // std::cout << "describeInContext!\n";
     //  Source clip only in the filter context
@@ -1044,7 +1044,7 @@ SeGrainPluginFactory::describeInContext(ImageEffectDescriptor& desc,
 
     // sublabel
     {
-        StringParamDescriptor* param = desc.defineStringParam(kNatronOfxParamStringSublabelName);
+        StringParamDescriptor* param = desc.defineStringParam(kNucleonOfxParamStringSublabelName);
         param->setIsSecretAndDisabled(true); // always secret
         param->setIsPersistent(false);
         param->setEvaluateOnChange(false);

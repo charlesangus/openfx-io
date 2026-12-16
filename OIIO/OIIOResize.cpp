@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -67,7 +67,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
                            "However, the rendering algorithms are different between Reformat and Resize: Resize applies 1-dimensional filters in the horizontal and vertical directins, whereas Reformat resamples the image, so in some cases this plugin may give more visually pleasant results than Reformat.\n" \
                            "This plugin does not concatenate transforms (as opposed to Reformat)."
 
-#define kPluginIdentifier "fr.inria.openfx.OIIOResize"
+#define kPluginIdentifier "io.github.opennucleon.openfx.OIIOResize"
 // History:
 // version 1.0: initial version
 // version 2.0: add the "default" filter, which is blackman-harris when increasing resolution, lanczos3 when decreasing resolution
@@ -765,7 +765,7 @@ OIIOResizePlugin::getClipPreferences(ClipPreferencesSetter& clipPreferences)
         break;
     }
     if (setFormat) {
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
         OfxRectI format = { 0, 0, w, h };
         clipPreferences.setOutputFormat(format);
 #endif
