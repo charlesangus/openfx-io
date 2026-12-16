@@ -426,7 +426,7 @@ int loadAndDescribe(OfxPlugin* p, Effect& describeEffect, Effect& ctxEffect, con
 
 int testWriteFFmpeg(const std::string& outFile, int W, int H, int nFrames)
 {
-    OfxPlugin* p = findPlugin("fr.inria.openfx.WriteFFmpeg");
+    OfxPlugin* p = findPlugin("io.github.opennucleon.openfx.WriteFFmpeg");
     if (!p) { std::printf("  FAIL: WriteFFmpeg not found\n"); return 1; }
     std::remove(outFile.c_str());
 
@@ -502,7 +502,7 @@ int testWriteFFmpeg(const std::string& outFile, int W, int H, int nFrames)
 
 int testReadFFmpeg(const std::string& inFile, int W, int H, int nFrames)
 {
-    OfxPlugin* p = findPlugin("fr.inria.openfx.ReadFFmpeg");
+    OfxPlugin* p = findPlugin("io.github.opennucleon.openfx.ReadFFmpeg");
     if (!p) { std::printf("  FAIL: ReadFFmpeg not found\n"); return 1; }
 
     Effect ctx;

@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -73,7 +73,7 @@ GCC_DIAG_ON(deprecated-declarations)
 #pragma message WARN("ReadOIIO will not support advanced demosaicing options, because libraw .")
 #endif
 
-#include <ofxNatron.h>
+#include <ofxNucleon.h>
 
 #include "GenericOCIO.h"
 #include "GenericReader.h"
@@ -138,7 +138,7 @@ typedef ImageInput* ImageInputPtr;
     "region of definition by flipping the y axis (y axis goes down in OpenEXR, "        \
     "up in OpenFX), and adding 1 pixel in every direction if the \"Edge Pixels\" "      \
     "parameter says that a black border should be added."
-#define kPluginIdentifier "fr.inria.openfx.ReadOIIO"
+#define kPluginIdentifier "io.github.opennucleon.openfx.ReadOIIO"
 #define kPluginVersionMajor 2 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 0 // Increment this when you have fixed a bug or made it faster.
 #define kPluginEvaluation 91
@@ -307,12 +307,12 @@ RawDemosaicEnum libraw_demosaic[eRawDemosaicCount];
 #define kXChannelFirst 2
 
 #define kParamChannelOutputLayerHint "This is the layer that will be set to the the color plane. This is relevant only for image formats that can have multiple layers: " \
-                                     "exr, tiff, psd, etc... Note that in Natron you can access other layers with a Shuffle node downstream of this node."
+                                     "exr, tiff, psd, etc... Note that in Nucleon you can access other layers with a Shuffle node downstream of this node."
 
 #define kParamChannelOutputLayer "outputLayer"
 #define kParamChannelOutputLayerLabel "Output Layer"
 #define kParamChannelOutputLayerHint "This is the layer that will be set to the the color plane. This is relevant only for image formats that can have multiple layers: " \
-                                     "exr, tiff, psd, etc... Note that in Natron you can access other layers with a Shuffle node downstream of this node."
+                                     "exr, tiff, psd, etc... Note that in Nucleon you can access other layers with a Shuffle node downstream of this node."
 
 // The string param behind the dynamic choice menu
 #define kParamChannelOutputLayerChoice kParamChannelOutputLayer "Choice"
@@ -393,7 +393,7 @@ class ReadOIIOPlugin
 public:
     ReadOIIOPlugin(OfxImageEffectHandle handle,
                    const vector<string>& extensions,
-                   bool useOIIOCache); // does the host prefer images to be cached by OIIO (e.g. Natron < 2.2)?
+                   bool useOIIOCache); // does the host prefer images to be cached by OIIO (e.g. Nucleon < 2.2)?
 
     virtual ~ReadOIIOPlugin();
 
@@ -544,7 +544,7 @@ private:
 
 ReadOIIOPlugin::ReadOIIOPlugin(OfxImageEffectHandle handle,
                                const vector<string>& extensions,
-                               bool useOIIOCache) // does the host prefer images to be cached by OIIO (e.g. Natron < 2.2)?
+                               bool useOIIOCache) // does the host prefer images to be cached by OIIO (e.g. Nucleon < 2.2)?
     : GenericReaderPlugin(handle, extensions, kSupportsRGBA, kSupportsRGB, kSupportsXY, kSupportsAlpha, kSupportsTiles,
 #ifdef OFX_EXTENSIONS_NUKE
                           (getImageEffectHostDescription() && getImageEffectHostDescription()->isMultiPlanar) ? kIsMultiPlanar : false
@@ -824,7 +824,7 @@ ReadOIIOPlugin::getClipComponents(const ClipComponentsArguments& args,
     case ePixelComponentRGBA:
         nOutputComps = 4;
         break;
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     case ePixelComponentXY:
         nOutputComps = 2;
         break;
@@ -1150,7 +1150,7 @@ ReadOIIOPlugin::getLayers(const vector<ImageSpec>& subimages,
             }
             if (view.empty() && !layer.empty()) {
                 /// Check if the layer we parsed is in fact not a view name
-                // Note: This code was removed in commit https://github.com/NatronGitHub/openfx-io/commit/79ac6546e0a1aed7f14fd15fbc3dfd634b91d4c5
+                // Note: This code was removed in commit https://github.com/opennucleon/openfx-io/commit/79ac6546e0a1aed7f14fd15fbc3dfd634b91d4c5
                 // but it is necessary to read all views of multiview EXRs such
                 // as https://github.com/openexr/openexr-images/raw/master/MultiView/Balls.exr
                 // see issue https://github.com/NatronGitHub/Natron/issues/429
@@ -1673,7 +1673,7 @@ ReadOIIOPlugin::guessColorspace(const string& filename,
 #ifdef OFX_IO_USING_OCIO
         if (colorSpaceStr && !strcmp(colorSpaceStr, "sRGB")) {
             if (ocio->hasColorspace("sRGB")) {
-                // nuke-default, blender, natron
+                // nuke-default, blender, nucleon
                 *colorspace = "sRGB";
                 colorSpaceStr = NULL;
             } else if (ocio->hasColorspace("sRGB D65")) {
@@ -1716,7 +1716,7 @@ ReadOIIOPlugin::guessColorspace(const string& filename,
         }
         if (colorSpaceStr && !strcmp(colorSpaceStr, "AdobeRGB")) {
             if (ocio->hasColorspace("AdobeRGB")) {
-                // natron
+                // nucleon
                 *colorspace = "AdobeRGB";
                 colorSpaceStr = NULL;
             }
@@ -1731,7 +1731,7 @@ ReadOIIOPlugin::guessColorspace(const string& filename,
                 *colorspace = "nuke_rec709";
                 colorSpaceStr = NULL;
             } else if (ocio->hasColorspace("Rec 709 Curve")) {
-                // natron
+                // nucleon
                 *colorspace = "Rec 709 Curve";
                 colorSpaceStr = NULL;
             } else if (ocio->hasColorspace("Rec.709 - Full")) {
@@ -1762,7 +1762,7 @@ ReadOIIOPlugin::guessColorspace(const string& filename,
                 *colorspace = "Cineon";
                 colorSpaceStr = NULL;
             } else if (ocio->hasColorspace("Cineon Log Curve")) {
-                // Curves/Cineon Log Curve in natron
+                // Curves/Cineon Log Curve in nucleon
                 *colorspace = "Cineon Log Curve";
                 colorSpaceStr = NULL;
             } else if (ocio->hasColorspace("REDlogFilm")) {
@@ -2434,7 +2434,7 @@ ReadOIIOPlugin::decodePlane(const string& filename,
             }
         }
     } // if (pixelComponents != ePixelComponentCustom) {
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     else {
         MultiPlane::ImagePlaneDesc plane, pairedPlane;
         MultiPlane::ImagePlaneDesc::mapOFXComponentsTypeStringToPlanes(rawComponents, &plane, &pairedPlane);
@@ -3194,7 +3194,7 @@ ReadOIIOPluginFactory::load()
 #if 0
     // hard-coded extensions list
     const char* extensionsl[] = {
-        /*"bmp",*/ // OpenImageIO does not read correctly https://raw.githubusercontent.com/NatronGitHub/Natron-Tests/master/TestImageBMP/input.bmp
+        /*"bmp",*/ // OpenImageIO does not read correctly https://raw.githubusercontent.com/opennucleon/Nucleon-Tests/master/TestImageBMP/input.bmp
         "cin", "dds", "dpx", "f3d", "fits", "hdr",
 #if OIIO_VERSION >= 20100
         "heic", "heif",
@@ -3240,7 +3240,7 @@ ReadOIIOPluginFactory::load()
         "m4v",
         "mpg", // FFmpeg extensions - better supported by ReadFFmpeg
         "gif", // animated GIFs are only supported by FFmpeg
-        "bmp", // OpenImageIO does not read correctly https://raw.githubusercontent.com/NatronGitHub/Natron-Tests/master/TestImageBMP/input.bmp, which is better handled by ImageMagick/ReadMisc from Arena.ofx
+        "bmp", // OpenImageIO does not read correctly https://raw.githubusercontent.com/opennucleon/Nucleon-Tests/master/TestImageBMP/input.bmp, which is better handled by ImageMagick/ReadMisc from Arena.ofx
         NULL
     };
     for (const char* const* e = extensions_blacklist; *e != NULL; ++e) {
@@ -3670,8 +3670,8 @@ ReadOIIOPluginFactory::createInstance(OfxImageEffectHandle handle,
                                       ContextEnum /*context*/)
 {
     const ImageEffectHostDescription* h = getImageEffectHostDescription();
-    // use OIIO Cache exclusively on Natron < 2.2 (renderscale support has been disabled since Natron 2.2.6)
-    bool useOIIOCache = h->isNatron && (h->versionMajor < 2 || (h->versionMajor == 2 && h->versionMinor < 2));
+    // use OIIO Cache exclusively on Nucleon < 2.2 (renderscale support has been disabled since Nucleon 2.2.6)
+    bool useOIIOCache = h->isNucleon && (h->versionMajor < 2 || (h->versionMajor == 2 && h->versionMinor < 2));
     ReadOIIOPlugin* ret = new ReadOIIOPlugin(handle, _extensions, useOIIOCache);
 
     ret->restoreStateFromParams();

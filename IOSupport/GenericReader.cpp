@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -49,7 +49,7 @@
 #ifdef OFX_EXTENSIONS_TUTTLE
 #include <tuttle/ofxReadWrite.h>
 #endif
-#include <ofxNatron.h>
+#include <ofxNucleon.h>
 #include <ofxsMultiPlane.h>
 
 #include "SequenceParsing/SequenceParsing.h"
@@ -223,7 +223,7 @@ enum MissingEnum {
 
 #define GENERIC_READER_USE_MULTI_THREAD
 
-static bool gHostIsNatron = false;
+static bool gHostIsNucleon = false;
 static bool gHostSupportsRGBA = false;
 static bool gHostSupportsRGB = false;
 static bool gHostSupportsXY = false;
@@ -312,8 +312,8 @@ GenericReaderPlugin::GenericReaderPlugin(OfxImageEffectHandle handle,
     _outputPremult = fetchChoiceParam(kParamOutputPremult);
     _customFPS = fetchBooleanParam(kParamCustomFps);
     _fps = fetchDoubleParam(kParamFrameRate);
-    if (gHostIsNatron) {
-        _sublabel = fetchStringParam(kNatronOfxParamStringSublabelName);
+    if (gHostIsNucleon) {
+        _sublabel = fetchStringParam(kNucleonOfxParamStringSublabelName);
         assert(_sublabel);
     }
     _guessedParams = fetchBooleanParam(kParamGuessedParams);
@@ -407,7 +407,7 @@ GenericReaderPlugin::restoreStateFromParams()
     bool customFps = _customFPS->getValue();
     _fps->setEnabled(customFps);
 
-    if (gHostIsNatron) {
+    if (gHostIsNucleon) {
         refreshSubLabel(timeLineGetTime());
     }
 }
@@ -442,7 +442,7 @@ GenericReaderPlugin::getSequenceTimeDomainInternal(OfxRangeI& range,
 
     _originalFrameRange->getValue(originalMin, originalMax);
 
-    // test if the host (probably Natron) set kParamOriginalFrameRange
+    // test if the host (probably Nucleon) set kParamOriginalFrameRange
     if ((originalMin != INT_MIN) && (originalMax != INT_MAX)) {
         range.min = originalMin;
         range.max = originalMax;
@@ -1193,7 +1193,7 @@ GenericReaderPlugin::getRegionOfDefinition(const RegionOfDefinitionArguments& ar
     case eGetFileNameFailed:
         if (_syncClip && _syncClip->isConnected()) {
             // if the Sync input is connected, just return the RoD from this input
-            // Because Natron calls getRoD() before render(), so the image may not yet be here.
+            // Because Nucleon calls getRoD() before render(), so the image may not yet be here.
             return false;
         }
         setPersistentMessage(Message::eMessageError, "", filename + ": Cannot load frame");
@@ -1305,7 +1305,7 @@ GenericReaderPlugin::render(const RenderArguments& args)
             assert(dstRod.x1 == dstBounds.x1);
             assert(dstRod.x2 == dstBounds.x2);
             assert(dstRod.y1 == dstBounds.y1);
-            assert(dstRod.y2 == dstBounds.y2); // crashes on Natron if kSupportsTiles=0 & kSupportsMultiResolution=1
+            assert(dstRod.y2 == dstBounds.y2); // crashes on Nucleon if kSupportsTiles=0 & kSupportsMultiResolution=1
         }
 #endif
 
@@ -1370,8 +1370,8 @@ GenericReaderPlugin::render(const RenderArguments& args)
 #ifdef OFX_EXTENSIONS_NUKE
         if (plane.comps != ePixelComponentCustom) {
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
-            assert(plane.rawComps == kOfxImageComponentAlpha || plane.rawComps == kNatronOfxImageComponentXY || plane.rawComps == kOfxImageComponentRGB || plane.rawComps == kOfxImageComponentRGBA);
+#ifdef OFX_EXTENSIONS_NUCLEON
+            assert(plane.rawComps == kOfxImageComponentAlpha || plane.rawComps == kNucleonOfxImageComponentXY || plane.rawComps == kOfxImageComponentRGB || plane.rawComps == kOfxImageComponentRGBA);
 #else
         assert(plane.rawComps == kOfxImageComponentAlpha || plane.rawComps == kOfxImageComponentRGB || plane.rawComps == kOfxImageComponentRGBA);
 #endif
@@ -2229,8 +2229,8 @@ GenericReaderPlugin::isIdentity(const IsIdentityArguments& args,
         return false;
     }
 
-    if (!gHostIsNatron) {
-        // only Natron supports setting the identityClip to the output clip
+    if (!gHostIsNucleon) {
+        // only Nucleon supports setting the identityClip to the output clip
         return false;
     }
 
@@ -2659,7 +2659,7 @@ GenericReaderDescribe(ImageEffectDescriptor& desc,
     desc.addSupportedExtensions(extensions);
     desc.setPluginEvaluation(evaluation);
 #endif
-#ifdef OFX_EXTENSIONS_NATRON
+#ifdef OFX_EXTENSIONS_NUCLEON
     desc.setChannelSelector(ePixelComponentNone);
 #endif
 }
@@ -2675,7 +2675,7 @@ GenericReaderDescribeInContextBegin(ImageEffectDescriptor& desc,
                                     bool supportsTiles,
                                     bool addSeparatorAfterLastParameter)
 {
-    gHostIsNatron = (getImageEffectHostDescription()->isNatron);
+    gHostIsNucleon = (getImageEffectHostDescription()->isNucleon);
 
     for (ImageEffectHostDescription::PixelComponentArray::const_iterator it = getImageEffectHostDescription()->_supportedComponents.begin();
          it != getImageEffectHostDescription()->_supportedComponents.end();
@@ -3076,8 +3076,8 @@ GenericReaderDescribeInContextBegin(ImageEffectDescriptor& desc,
     }
 
     // sublabel
-    if (gHostIsNatron) {
-        StringParamDescriptor* param = desc.defineStringParam(kNatronOfxParamStringSublabelName);
+    if (gHostIsNucleon) {
+        StringParamDescriptor* param = desc.defineStringParam(kNucleonOfxParamStringSublabelName);
         param->setIsSecretAndDisabled(true); // always secret
         param->setIsPersistent(false);
         param->setEvaluateOnChange(false);

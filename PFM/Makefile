@@ -5,10 +5,10 @@ PLUGINOBJECTS = \
 PLUGINNAME = PFM
 
 RESOURCES = \
-fr.inria.openfx.ReadPFM.png \
-fr.inria.openfx.ReadPFM.svg \
-fr.inria.openfx.WritePFM.png \
-fr.inria.openfx.WritePFM.svg  
+io.github.opennucleon.openfx.ReadPFM.png \
+io.github.opennucleon.openfx.ReadPFM.svg \
+io.github.opennucleon.openfx.WritePFM.png \
+io.github.opennucleon.openfx.WritePFM.svg  
 
 TOP_SRCDIR = ..
 include $(TOP_SRCDIR)/Makefile.master

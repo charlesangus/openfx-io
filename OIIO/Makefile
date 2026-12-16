@@ -7,14 +7,14 @@ PLUGINOBJECTS = ofxsThreadSuite.o tinythread.o \
 PLUGINNAME = OIIO
 
 RESOURCES = \
-fr.inria.openfx.OIIOText.png \
-fr.inria.openfx.OIIOText.svg \
-fr.inria.openfx.ReadOIIO.png \
-fr.inria.openfx.ReadOIIO.svg \
-fr.inria.openfx.OIIOResize.png \
-fr.inria.openfx.OIIOResize.svg \
-fr.inria.openfx.WriteOIIO.png \
-fr.inria.openfx.WriteOIIO.svg 
+io.github.opennucleon.openfx.OIIOText.png \
+io.github.opennucleon.openfx.OIIOText.svg \
+io.github.opennucleon.openfx.ReadOIIO.png \
+io.github.opennucleon.openfx.ReadOIIO.svg \
+io.github.opennucleon.openfx.OIIOResize.png \
+io.github.opennucleon.openfx.OIIOResize.svg \
+io.github.opennucleon.openfx.WriteOIIO.png \
+io.github.opennucleon.openfx.WriteOIIO.svg 
 
 TOP_SRCDIR = ..
 include $(TOP_SRCDIR)/Makefile.master

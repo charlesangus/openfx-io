@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -53,7 +53,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kPluginName "OCIODisplayOFX"
 #define kPluginGrouping "Color/OCIO"
 #define kPluginDescription "Uses the OpenColorIO library to apply a colorspace conversion to an image sequence, so that it can be accurately represented on a specific display device."
-#define kPluginIdentifier "fr.inria.openfx.OCIODisplay"
+#define kPluginIdentifier "io.github.opennucleon.openfx.OCIODisplay"
 #define kPluginVersionMajor 1 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 1 // Increment this when you have fixed a bug or made it faster.
 
@@ -102,7 +102,7 @@ enum ChannelSelectorEnum {
 
 namespace OCIO = OCIO_NAMESPACE;
 
-static bool gHostIsNatron = false;
+static bool gHostIsNucleon = false;
 
 // ChoiceParamType may be ChoiceParamDescriptor or ChoiceParam
 template <typename ChoiceParamType>
@@ -290,7 +290,7 @@ private:
     double _procGamma;
 
 #if defined(OFX_SUPPORTS_OPENGLRENDER)
-    OCIOOpenGLContextData* _openGLContextData; // (OpenGL-only) - the single openGL context, in case the host does not support kNatronOfxImageEffectPropOpenGLContextData
+    OCIOOpenGLContextData* _openGLContextData; // (OpenGL-only) - the single openGL context, in case the host does not support kNucleonOfxImageEffectPropOpenGLContextData
 #endif
 };
 
@@ -331,13 +331,13 @@ OCIODisplayPlugin::OCIODisplayPlugin(OfxImageEffectHandle handle)
     setSupportsOpenGLAndTileInfo();
 #endif
 
-    if (gHostIsNatron) {
+    if (gHostIsNucleon) {
         _display->setIsSecretAndDisabled(true);
         _view->setIsSecretAndDisabled(true);
         _displayChoice = fetchChoiceParam(kParamDisplayChoice);
         _viewChoice = fetchChoiceParam(kParamViewChoice);
-        // the choice menu can only be modified in Natron
-        // Natron supports changing the entries in a choiceparam
+        // the choice menu can only be modified in Nucleon
+        // Nucleon supports changing the entries in a choiceparam
         // Nuke (at least up to 8.0v3) does not
         AutoSetAndRestoreThreadLocale locale;
         OCIO::ConstConfigRcPtr config = _ocio->getConfig();
@@ -813,8 +813,8 @@ void*
 OCIODisplayPlugin::contextAttached(bool createContextData)
 {
 #ifdef DEBUG
-    if (getImageEffectHostDescription()->isNatron && !createContextData) {
-        std::printf("ERROR: Natron did not ask to create context data\n");
+    if (getImageEffectHostDescription()->isNucleon && !createContextData) {
+        std::printf("ERROR: Nucleon did not ask to create context data\n");
     }
 #endif
     if (createContextData) {
@@ -906,13 +906,13 @@ OCIODisplayPlugin::renderGPU(const RenderArguments& args)
     }
 
     OCIOOpenGLContextData* contextData = NULL;
-    if (getImageEffectHostDescription()->isNatron && !args.openGLContextData) {
+    if (getImageEffectHostDescription()->isNucleon && !args.openGLContextData) {
 #ifdef DEBUG
-        std::printf("ERROR: Natron did not provide the contextData pointer to the OpenGL render func.\n");
+        std::printf("ERROR: Nucleon did not provide the contextData pointer to the OpenGL render func.\n");
 #endif
     }
     if (args.openGLContextData) {
-        // host provided kNatronOfxImageEffectPropOpenGLContextData,
+        // host provided kNucleonOfxImageEffectPropOpenGLContextData,
         // which was returned by kOfxActionOpenGLContextAttached
         contextData = (OCIOOpenGLContextData*)args.openGLContextData;
     } else {
@@ -1165,7 +1165,7 @@ OCIODisplayPluginFactory::describeInContext(ImageEffectDescriptor& desc,
     dstClip->addSupportedComponent(ePixelComponentRGB);
     dstClip->setSupportsTiles(kSupportsTiles);
 
-    gHostIsNatron = (getImageEffectHostDescription()->isNatron);
+    gHostIsNucleon = (getImageEffectHostDescription()->isNucleon);
 
     // make some pages and to things in
     PageParamDescriptor* page = desc.definePageParam("Controls");
@@ -1189,7 +1189,7 @@ OCIODisplayPluginFactory::describeInContext(ImageEffectDescriptor& desc,
             page->addChild(*param);
         }
     }
-    if (gHostIsNatron) {
+    if (gHostIsNucleon) {
         ChoiceParamDescriptor* param = desc.defineChoiceParam(kParamDisplayChoice);
         param->setLabel(kParamDisplayLabel);
         param->setHint(kParamDisplayHint);
@@ -1217,7 +1217,7 @@ OCIODisplayPluginFactory::describeInContext(ImageEffectDescriptor& desc,
             page->addChild(*param);
         }
     }
-    if (gHostIsNatron) {
+    if (gHostIsNucleon) {
         ChoiceParamDescriptor* param = desc.defineChoiceParam(kParamViewChoice);
         param->setLabel(kParamViewLabel);
         param->setHint(kParamViewHint);

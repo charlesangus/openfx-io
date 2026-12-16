@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -277,8 +277,8 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kPluginDescription kPluginDescriptionHead kPluginDescriptionMid kPluginDescriptionFoot
 #define kPluginDescriptionSimple kPluginDescriptionHead kPluginDescriptionMidSimple kPluginDescriptionFoot
 
-#define kPluginIdentifier "fr.inria.openfx.SeExpr"
-#define kPluginIdentifierSimple "fr.inria.openfx.SeExprSimple"
+#define kPluginIdentifier "io.github.opennucleon.openfx.SeExpr"
+#define kPluginIdentifierSimple "io.github.opennucleon.openfx.SeExprSimple"
 #define kPluginVersionMajor 2 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 0 // Increment this when you have fixed a bug or made it faster.
 // History:
@@ -436,7 +436,7 @@ enum RegionOfDefinitionEnum {
 
 static bool gHostSupportsDefaultCoordinateSystem = true; // for kParamDefaultsNormalised
 
-static bool gHostIsNatron = false;
+static bool gHostIsNucleon = false;
 static bool gHostSupportsRGBA = false;
 static bool gHostSupportsRGB = false;
 static bool gHostSupportsAlpha = false;
@@ -2067,7 +2067,7 @@ SeExprPlugin::render(const RenderArguments& args)
         return;
     }
 
-    if (!gHostIsNatron) {
+    if (!gHostIsNucleon) {
         bool validated;
         _validate->getValue(validated);
         if (!validated) {
@@ -2201,7 +2201,7 @@ SeExprPlugin::changedParam(const InstanceChangedArgs& args,
             _colorParams[i]->setIsSecret(!visible);
         }
     } else if ((paramName == kParamValidate) && (args.reason == eChangeUserEdit)) {
-        if (!gHostIsNatron) {
+        if (!gHostIsNucleon) {
             bool validated;
             _validate->getValue(validated);
 
@@ -2411,7 +2411,7 @@ void
 SeExprPlugin::getFramesNeeded(const FramesNeededArguments& args,
                               FramesNeededSetter& framesNeededSetter)
 {
-    if (!gHostIsNatron) {
+    if (!gHostIsNucleon) {
         bool validated;
         _validate->getValue(validated);
         if (!validated) {
@@ -2587,7 +2587,7 @@ SeExprPlugin::getRegionsOfInterest(const RegionsOfInterestArguments& args,
         return;
     }
 
-    if (!gHostIsNatron) {
+    if (!gHostIsNucleon) {
         bool validated;
         _validate->getValue(validated);
         if (!validated) {
@@ -3004,9 +3004,9 @@ SeExprPluginFactory<simple>::describe(ImageEffectDescriptor& desc)
     // basic labels
     desc.setLabel(simple ? kPluginNameSimple : kPluginName);
     desc.setPluginGrouping(kPluginGrouping);
-    if (desc.getPropertySet().propGetDimension(kNatronOfxPropDescriptionIsMarkdown, false)) {
+    if (desc.getPropertySet().propGetDimension(kNucleonOfxPropDescriptionIsMarkdown, false)) {
         desc.setPluginDescription(simple ? kPluginDescriptionSimple /*Markdown*/ : kPluginDescription /*Markdown*/, false);
-        desc.getPropertySet().propSetInt(kNatronOfxPropDescriptionIsMarkdown, 1);
+        desc.getPropertySet().propSetInt(kNucleonOfxPropDescriptionIsMarkdown, 1);
     } else {
         desc.setPluginDescription(simple ? kPluginDescriptionSimple : kPluginDescription);
     }
@@ -3043,7 +3043,7 @@ SeExprPluginFactory<simple>::describeInContext(ImageEffectDescriptor& desc,
 {
     const ImageEffectHostDescription& gHostDescription = *getImageEffectHostDescription();
 
-    gHostIsNatron = gHostDescription.isNatron;
+    gHostIsNucleon = gHostDescription.isNucleon;
     bool hostIsNuke = (gHostDescription.hostName.find("nuke") != string::npos || gHostDescription.hostName.find("Nuke") != string::npos);
 
     for (ImageEffectHostDescription::PixelComponentArray::const_iterator it = getImageEffectHostDescription()->_supportedComponents.begin();
@@ -3480,7 +3480,7 @@ SeExprPluginFactory<simple>::describeInContext(ImageEffectDescriptor& desc,
             }
         }
 
-        if (!gHostIsNatron) {
+        if (!gHostIsNucleon) {
             PushButtonParamDescriptor* param = desc.definePushButtonParam(kParamShowExprs);
             param->setLabel(kParamShowExprsLabel);
             if (hostIsNuke) {
@@ -3508,7 +3508,7 @@ SeExprPluginFactory<simple>::describeInContext(ImageEffectDescriptor& desc,
                 page->addChild(*param);
             }
         }
-        if (!gHostIsNatron) {
+        if (!gHostIsNucleon) {
             PushButtonParamDescriptor* param = desc.definePushButtonParam(kParamShowScript);
             param->setLabel(kParamShowScriptLabel);
             if (hostIsNuke) {
@@ -3536,7 +3536,7 @@ SeExprPluginFactory<simple>::describeInContext(ImageEffectDescriptor& desc,
                 page->addChild(*param);
             }
         }
-        if (!gHostIsNatron) {
+        if (!gHostIsNucleon) {
             PushButtonParamDescriptor* param = desc.definePushButtonParam(kParamShowAlphaScript);
             param->setLabel(kParamShowAlphaScriptLabel);
             if (hostIsNuke) {
@@ -3555,7 +3555,7 @@ SeExprPluginFactory<simple>::describeInContext(ImageEffectDescriptor& desc,
         param->setLabel(kParamValidateLabel);
         param->setHint(kParamValidateHint);
         param->setEvaluateOnChange(true);
-        if (gHostIsNatron) {
+        if (gHostIsNucleon) {
             param->setIsSecretAndDisabled(true);
         }
         if (page) {

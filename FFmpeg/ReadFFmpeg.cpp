@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -28,7 +28,7 @@
  *   - https://github.com/NatronGitHub/Natron/issues/241
  *   - https://github.com/NatronGitHub/Natron/issues/231
  * - MPEG1 files cannot be read, for example
- *   - https://github.com/NatronGitHub/Natron-Tests/raw/master/TestReadMPEG1/input.mpg
+ *   - https://github.com/opennucleon/Nucleon-Tests/raw/master/TestReadMPEG1/input.mpg
  *   - http://devernay.free.fr/vision/diffprop/herve3d.mpg
  *   This was already true before the 11.1v3 sync (e.g. at commit 4d0d3a5).
  */
@@ -82,7 +82,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
                            "Note that some format/codec combinations (eg AVI containing H264, MPEG-1 Video or MPEG-2 Video) do not support timestamps " \
                            "and must be moved to another container (e.g., MOV)."
 
-#define kPluginIdentifier "fr.inria.openfx.ReadFFmpeg"
+#define kPluginIdentifier "io.github.opennucleon.openfx.ReadFFmpeg"
 #define kPluginVersionMajor 1 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 1 // Increment this when you have fixed a bug or made it faster.
 #define kPluginEvaluation 0

@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -39,7 +39,7 @@
 #include "GenericOCIO.h"
 #include "IOUtility.h"
 #include "OCIOPluginBase.h"
-#include "ofxNatron.h"
+#include "ofxNucleon.h"
 #include "ofxsCoords.h"
 #include "ofxsCopier.h"
 #include "ofxsMacros.h"
@@ -66,7 +66,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
                            "log-encoded pixels, but you apply the node to a linear "           \
                            "image, you will get incorrect results."
 
-#define kPluginIdentifier "fr.inria.openfx.OCIOFileTransform"
+#define kPluginIdentifier "io.github.opennucleon.openfx.OCIOFileTransform"
 #define kPluginVersionMajor 1 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 1 // Increment this when you have fixed a bug or made it faster.
 
@@ -105,7 +105,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kParamInterpolationOptionTetrahedral "Tetrahedral", "", "tetrahedral"
 #define kParamInterpolationOptionBest "Best", "", "best"
 
-static bool gHostIsNatron = false; // TODO: generate a CCCId choice param kParamCCCIDChoice from available IDs
+static bool gHostIsNucleon = false; // TODO: generate a CCCId choice param kParamCCCIDChoice from available IDs
 
 class OCIOFileTransformPlugin
     : public OCIOPluginBase {
@@ -248,7 +248,7 @@ private:
     int _procInterpolation;
 
 #if defined(OFX_SUPPORTS_OPENGLRENDER)
-    OCIOOpenGLContextData* _openGLContextData; // (OpenGL-only) - the single openGL context, in case the host does not support kNatronOfxImageEffectPropOpenGLContextData
+    OCIOOpenGLContextData* _openGLContextData; // (OpenGL-only) - the single openGL context, in case the host does not support kNucleonOfxImageEffectPropOpenGLContextData
 #endif
 };
 
@@ -574,8 +574,8 @@ void*
 OCIOFileTransformPlugin::contextAttached(bool createContextData)
 {
 #ifdef DEBUG
-    if (getImageEffectHostDescription()->isNatron && !createContextData) {
-        std::printf("ERROR: Natron did not ask to create context data\n");
+    if (getImageEffectHostDescription()->isNucleon && !createContextData) {
+        std::printf("ERROR: Nucleon did not ask to create context data\n");
     }
 #endif
     if (createContextData) {
@@ -667,13 +667,13 @@ OCIOFileTransformPlugin::renderGPU(const RenderArguments& args)
     }
 
     OCIOOpenGLContextData* contextData = NULL;
-    if (getImageEffectHostDescription()->isNatron && !args.openGLContextData) {
+    if (getImageEffectHostDescription()->isNucleon && !args.openGLContextData) {
 #ifdef DEBUG
-        std::printf("ERROR: Natron did not provide the contextData pointer to the OpenGL render func.\n");
+        std::printf("ERROR: Nucleon did not provide the contextData pointer to the OpenGL render func.\n");
 #endif
     }
     if (args.openGLContextData) {
-        // host provided kNatronOfxImageEffectPropOpenGLContextData,
+        // host provided kNucleonOfxImageEffectPropOpenGLContextData,
         // which was returned by kOfxActionOpenGLContextAttached
         contextData = (OCIOOpenGLContextData*)args.openGLContextData;
     } else {
@@ -941,7 +941,7 @@ void
 OCIOFileTransformPluginFactory::describeInContext(ImageEffectDescriptor& desc,
                                                   ContextEnum context)
 {
-    gHostIsNatron = (getImageEffectHostDescription()->isNatron);
+    gHostIsNucleon = (getImageEffectHostDescription()->isNucleon);
     // Source clip only in the filter context
     // create the mandated source clip
     ClipDescriptor* srcClip = desc.defineClip(kOfxImageEffectSimpleSourceClipName);

@@ -26,7 +26,7 @@ READ_SRCS := ffmpeg_read_test.cpp ../FFmpeg/FFmpegFile.cpp ofx_stubs.cpp
 # OpenImageIO 3.1 requires C++17; its headers also pull in fmt.
 OFX_PKGS  := OpenColorIO OpenImageIO $(FFMPEG_PKGS)
 OFX_DEFS  := -DOFX_EXTENSIONS_VEGAS -DOFX_EXTENSIONS_NUKE -DOFX_EXTENSIONS_TUTTLE \
-             -DOFX_EXTENSIONS_NATRON -DOFX_IO_MT_FFMPEG -DOFX_IO_USING_OCIO
+             -DOFX_EXTENSIONS_NUCLEON -DOFX_IO_MT_FFMPEG -DOFX_IO_USING_OCIO
 OFX_INC   := -I../FFmpeg -I../OIIO -I../IOSupport -I../IOSupport/SequenceParsing -I../SupportExt \
              -I../openfx/include -I../openfx/Support/include
 FMT_INC   := $(shell $(PKGCONF) --cflags fmt 2>/dev/null)
@@ -69,8 +69,8 @@ PLUGIN_SRCS := \
     ../SupportExt/ofxsMultiPlane.cpp ../SupportExt/ofxsThreadSuite.cpp ../SupportExt/tinythread.cpp \
     ../SupportExt/ofxsFileOpen.cpp ../SupportExt/ofxsLut.cpp
 
-EXPECTED_PLUGINS := fr.inria.openfx.ReadFFmpeg fr.inria.openfx.WriteFFmpeg \
-                    fr.inria.openfx.ReadOIIO fr.inria.openfx.WriteOIIO
+EXPECTED_PLUGINS := io.github.opennucleon.openfx.ReadFFmpeg io.github.opennucleon.openfx.WriteFFmpeg \
+                    io.github.opennucleon.openfx.ReadOIIO io.github.opennucleon.openfx.WriteOIIO
 
 .PHONY: all test test-ffmpeg test-oiio test-ofx clean
 all: ffmpeg_read_test ofx_entrypoints_test ofx_actions_test ofx_render_test

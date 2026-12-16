@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -50,7 +50,7 @@ GCC_DIAG_ON(unused-parameter)
 #include "ofxsThreadSuite.h"
 
 #include "IOUtility.h"
-#include "ofxNatron.h"
+#include "ofxNucleon.h"
 
 using namespace OFX;
 using std::string;
@@ -61,7 +61,7 @@ OFXS_NAMESPACE_ANONYMOUS_ENTER
 #define kPluginGrouping "Draw"
 #define kPluginDescription "Use OpenImageIO to write text on images."
 
-#define kPluginIdentifier "fr.inria.openfx.OIIOText"
+#define kPluginIdentifier "io.github.opennucleon.openfx.OIIOText"
 #define kPluginVersionMajor 1 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 0 // Increment this when you have fixed a bug or made it faster.
 
@@ -327,11 +327,11 @@ OIIOTextPlugin::render(const RenderArguments& args)
             assert(srcRod.x1 == srcBounds.x1);
             assert(srcRod.x2 == srcBounds.x2);
             assert(srcRod.y1 == srcBounds.y1);
-            assert(srcRod.y2 == srcBounds.y2); // crashes on Natron if kSupportsTiles=0 & kSupportsMultiResolution=1
+            assert(srcRod.y2 == srcBounds.y2); // crashes on Nucleon if kSupportsTiles=0 & kSupportsMultiResolution=1
             assert(dstRod.x1 == dstBounds.x1);
             assert(dstRod.x2 == dstBounds.x2);
             assert(dstRod.y1 == dstBounds.y1);
-            assert(dstRod.y2 == dstBounds.y2); // crashes on Natron if kSupportsTiles=0 & kSupportsMultiResolution=1
+            assert(dstRod.y2 == dstBounds.y2); // crashes on Nucleon if kSupportsTiles=0 & kSupportsMultiResolution=1
         }
         if (!kSupportsMultiResolution) {
             // http://openfx.sourceforge.net/Documentation/1.3/ofxProgrammingReference.html#kOfxImageEffectPropSupportsMultiResolution
@@ -343,7 +343,7 @@ OIIOTextPlugin::render(const RenderArguments& args)
             assert(srcRod.x1 == dstRod.x1);
             assert(srcRod.x2 == dstRod.x2);
             assert(srcRod.y1 == dstRod.y1);
-            assert(srcRod.y2 == dstRod.y2); // crashes on Natron if kSupportsMultiResolution=0
+            assert(srcRod.y2 == dstRod.y2); // crashes on Nucleon if kSupportsMultiResolution=0
         }
     }
 
@@ -558,7 +558,7 @@ void
 OIIOTextPluginFactory::describeInContext(ImageEffectDescriptor& desc,
                                          ContextEnum /*context*/)
 {
-    // gHostIsNatron = (getImageEffectHostDescription()->isNatron);
+    // gHostIsNucleon = (getImageEffectHostDescription()->isNucleon);
 
     // Source clip only in the filter context
     // create the mandated source clip

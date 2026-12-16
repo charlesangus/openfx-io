@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -27,7 +27,7 @@
  *   - https://github.com/NatronGitHub/Natron/issues/241
  *   - https://github.com/NatronGitHub/Natron/issues/231
  * - MPEG1 files cannot be read, for example
- *   - https://github.com/NatronGitHub/Natron-Tests/raw/master/TestReadMPEG1/input.mpg
+ *   - https://github.com/opennucleon/Nucleon-Tests/raw/master/TestReadMPEG1/input.mpg
  *   - http://devernay.free.fr/vision/diffprop/herve3d.mpg
  *   This was already true before the 11.1v3 sync (e.g. at commit 4d0d3a5).
  */

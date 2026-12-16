@@ -21,7 +21,7 @@ An earlier iteration of this file claimed the OFX plugins "cannot be built here
 because the vendored `openfx` submodule is version-mismatched." **That was wrong.**
 The symbols that appeared missing (`setLayoutHint`, `ClipComponentsArguments`,
 `FrameViewsNeeded*`, the `isIdentity` signature, …) are gated behind the
-`OFX_EXTENSIONS_NUKE`/`OFX_EXTENSIONS_NATRON` (etc.) macros that `Makefile.master`
+`OFX_EXTENSIONS_NUKE`/`OFX_EXTENSIONS_NUCLEON` (etc.) macros that `Makefile.master`
 defines. With those `-D` flags the plugin code compiles cleanly against the pinned
 `openfx` submodule. The tests below actually compile and link the plugin
 translation units.
@@ -120,6 +120,6 @@ not the plugin code itself (the OFX-level coverage is `test-ofx`).
 * The OFX action tests link a curated subset of dependencies (no LibRaw/OpenMP,
   no OpenGL overlay path). This is enough for the entry points; a full bundle build
   (`make` at the repo root) additionally needs LibRaw, SeExpr, OpenEXR, OpenGL, etc.
-* Building the loadable `IO.ofx` and running it in a real host (Natron/Nuke) remains
+* Building the loadable `IO.ofx` and running it in a real host (Nucleon/Nuke) remains
   the way to test end-to-end rendering with UI; the harnesses here cover the
   library/entry-point layers without a host.

@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -33,7 +33,7 @@
 #include "GenericOCIO.h"
 
 #include "ofxsCoords.h"
-#include <ofxNatron.h>
+#include <ofxNucleon.h>
 #include <ofxsCopier.h>
 #include <ofxsMacros.h>
 #include <ofxsProcessing.H>
@@ -63,7 +63,7 @@ using std::string;
     "See the \'Look Combination\' parameter for further syntax details.\n\n"       \
     "See opencolorio.org for look configuration customization examples."
 
-#define kPluginIdentifier "fr.inria.openfx.OCIOLookTransform"
+#define kPluginIdentifier "io.github.opennucleon.openfx.OCIOLookTransform"
 #define kPluginVersionMajor 1 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 1 // Increment this when you have fixed a bug or made it faster.
 
@@ -103,7 +103,7 @@ using std::string;
 
 namespace OCIO = OCIO_NAMESPACE;
 
-static bool gHostIsNatron = false;
+static bool gHostIsNucleon = false;
 
 // ChoiceParamType may be ChoiceParamDescriptor or ChoiceParam
 template <typename ChoiceParamType>
@@ -265,7 +265,7 @@ private:
     int _procDirection;
 
 #if defined(OFX_SUPPORTS_OPENGLRENDER)
-    OCIOOpenGLContextData* _openGLContextData; // (OpenGL-only) - the single openGL context, in case the host does not support kNatronOfxImageEffectPropOpenGLContextData
+    OCIOOpenGLContextData* _openGLContextData; // (OpenGL-only) - the single openGL context, in case the host does not support kNucleonOfxImageEffectPropOpenGLContextData
 #endif
 };
 
@@ -322,9 +322,9 @@ OCIOLookTransformPlugin::OCIOLookTransformPlugin(OfxImageEffectHandle handle)
         _lookChoice->setIsSecretAndDisabled(true);
         _lookAppend->setIsSecretAndDisabled(true);
         _singleLook->setIsSecretAndDisabled(true);
-    } else if (gHostIsNatron) {
-        // the choice menu can only be modified in Natron
-        // Natron supports changing the entries in a choiceparam
+    } else if (gHostIsNucleon) {
+        // the choice menu can only be modified in Nucleon
+        // Nucleon supports changing the entries in a choiceparam
         // Nuke (at least up to 8.0v3) does not
         buildLookChoiceMenu(config, _lookChoice);
     } else if (!_ocio->configIsDefault()) {
@@ -581,8 +581,8 @@ void*
 OCIOLookTransformPlugin::contextAttached(bool createContextData)
 {
 #ifdef DEBUG
-    if (getImageEffectHostDescription()->isNatron && !createContextData) {
-        std::printf("ERROR: Natron did not ask to create context data\n");
+    if (getImageEffectHostDescription()->isNucleon && !createContextData) {
+        std::printf("ERROR: Nucleon did not ask to create context data\n");
     }
 #endif
     if (createContextData) {
@@ -673,13 +673,13 @@ OCIOLookTransformPlugin::renderGPU(const RenderArguments& args)
     }
 
     OCIOOpenGLContextData* contextData = NULL;
-    if (getImageEffectHostDescription()->isNatron && !args.openGLContextData) {
+    if (getImageEffectHostDescription()->isNucleon && !args.openGLContextData) {
 #ifdef DEBUG
-        std::printf("ERROR: Natron did not provide the contextData pointer to the OpenGL render func.\n");
+        std::printf("ERROR: Nucleon did not provide the contextData pointer to the OpenGL render func.\n");
 #endif
     }
     if (args.openGLContextData) {
-        // host provided kNatronOfxImageEffectPropOpenGLContextData,
+        // host provided kNucleonOfxImageEffectPropOpenGLContextData,
         // which was returned by kOfxActionOpenGLContextAttached
         contextData = (OCIOOpenGLContextData*)args.openGLContextData;
     } else {
@@ -909,9 +909,9 @@ OCIOLookTransformPlugin::changedParam(const InstanceChangedArgs& args,
             _lookChoice->setIsSecretAndDisabled(true);
             _lookAppend->setIsSecretAndDisabled(true);
             _singleLook->setIsSecretAndDisabled(true);
-        } else if (gHostIsNatron) {
-            // the choice menu can only be modified in Natron
-            // Natron supports changing the entries in a choiceparam
+        } else if (gHostIsNucleon) {
+            // the choice menu can only be modified in Nucleon
+            // Nucleon supports changing the entries in a choiceparam
             // Nuke (at least up to 8.0v3) does not
             buildLookChoiceMenu(config, _lookChoice);
             _lookChoice->setIsSecretAndDisabled(false);
@@ -993,7 +993,7 @@ OCIOLookTransformPluginFactory::describeInContext(ImageEffectDescriptor& desc,
     maskClip->setSupportsTiles(kSupportsTiles);
     maskClip->setIsMask(true);
 
-    gHostIsNatron = (getImageEffectHostDescription()->isNatron);
+    gHostIsNucleon = (getImageEffectHostDescription()->isNucleon);
 
     // make some pages and to things in
     PageParamDescriptor* page = desc.definePageParam("Controls");

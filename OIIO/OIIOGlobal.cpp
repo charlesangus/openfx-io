@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2023 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -75,7 +75,7 @@ shutdownOIIOThreads()
 
     // TODO: Remove the code in the following #if block once all platforms have been updated to an OpenImageIO
     // version that defines default_thread_pool_shutdown().
-#if NATRON_OIIO_HAS_DEFAULT_THREAD_POOL_SHUTDOWN != 1 && OIIO_VERSION < OIIO_MAKE_VERSION(2,5,3)
+#if NUCLEON_OIIO_HAS_DEFAULT_THREAD_POOL_SHUTDOWN != 1 && OIIO_VERSION < OIIO_MAKE_VERSION(2,5,3)
     // Workaround to a bug: https://github.com/OpenImageIO/oiio/issues/1795
     // see also https://github.com/LuxCoreRender/LuxCore/commit/607bfc9bff519ecc32c02ff3203b7ec71d201fde
     OIIO::attribute("threads", 1);
@@ -84,7 +84,7 @@ shutdownOIIOThreads()
 
 // TODO: Remove #if once all platforms have been updated to an OpenImageIO version that defines
 // default_thread_pool_shutdown().
-#if NATRON_OIIO_HAS_DEFAULT_THREAD_POOL_SHUTDOWN == 1 || OIIO_VERSION >= OIIO_MAKE_VERSION(2,5,3)
+#if NUCLEON_OIIO_HAS_DEFAULT_THREAD_POOL_SHUTDOWN == 1 || OIIO_VERSION >= OIIO_MAKE_VERSION(2,5,3)
     default_thread_pool_shutdown();
 #endif
 }

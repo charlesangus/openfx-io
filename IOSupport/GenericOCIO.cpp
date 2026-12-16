@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -50,7 +50,7 @@
 #define DBG(x) (void)0
 #endif
 #include "ofxsMacros.h"
-#include <ofxNatron.h>
+#include <ofxNucleon.h>
 #include <ofxsImageEffect.h>
 #include <ofxsLog.h>
 #include <ofxsParam.h>
@@ -69,7 +69,7 @@ NAMESPACE_OFX_IO_ENTER
 
 #ifdef OFX_IO_USING_OCIO
 static bool gWasOCIOEnvVarFound = false;
-static bool gHostIsNatron = false;
+static bool gHostIsNucleon = false;
 #endif
 
 // define to disable hiding parameters (useful for debugging)
@@ -114,7 +114,7 @@ colorSpaceName(OCIO::ConstConfigRcPtr config,
     OCIO::ConstColorSpaceRcPtr cs;
     if (!strcmp(colorSpaceNameDefault, "sRGB") || !strcmp(colorSpaceNameDefault, "srgb")) {
         if ((cs = config->getColorSpace("sRGB"))) {
-            // nuke-default, blender, natron
+            // nuke-default, blender, nucleon
             return cs->getName();
         } else if ((cs = config->getColorSpace("sRGB D65"))) {
             // blender-cycles
@@ -146,7 +146,7 @@ colorSpaceName(OCIO::ConstConfigRcPtr config,
         }
     } else if (!strcmp(colorSpaceNameDefault, "AdobeRGB") || !strcmp(colorSpaceNameDefault, "adobergb")) {
         if ((cs = config->getColorSpace("AdobeRGB"))) {
-            // natron
+            // nucleon
             return cs->getName();
         }
     } else if (!strcmp(colorSpaceNameDefault, "Rec709") || !strcmp(colorSpaceNameDefault, "rec709")) {
@@ -524,9 +524,9 @@ GenericOCIO::hostColourDefaults(string* workingSpace,
                                 std::vector<string>* fileSpaces) const
 {
     const PropertySet& props = _parent->getPropertySet();
-    *workingSpace = props.propGetString(NatronOfxImageEffectPropOCIOWorkingColourspace, false);
+    *workingSpace = props.propGetString(NucleonOfxImageEffectPropOCIOWorkingColourspace, false);
     fileSpaces->clear();
-    props.propGetStringN(NatronOfxImageEffectPropOCIOFileColourspaces, fileSpaces, false);
+    props.propGetStringN(NucleonOfxImageEffectPropOCIOFileColourspaces, fileSpaces, false);
 
     return !workingSpace->empty() && (fileSpaces->size() == 4);
 }
@@ -630,9 +630,9 @@ GenericOCIO::loadConfig()
     }
 #ifdef OFX_OCIO_CHOICE
     if (_config) {
-        if (gHostIsNatron) {
-            // the choice menu can only be modified in Natron
-            // Natron supports changing the entries in a choiceparam
+        if (gHostIsNucleon) {
+            // the choice menu can only be modified in Nucleon
+            // Nucleon supports changing the entries in a choiceparam
             // Nuke (at least up to 8.0v3) does not
             if (_inputSpace) {
                 buildChoiceMenu(_config, _inputSpaceChoice, _inputSpaceChoice->getIsCascading());
@@ -1445,7 +1445,7 @@ GenericOCIO::describeInContextInput(ImageEffectDescriptor& desc,
                                     const char* inputSpaceLabel)
 {
 #ifdef OFX_IO_USING_OCIO
-    gHostIsNatron = (getImageEffectHostDescription()->isNatron);
+    gHostIsNucleon = (getImageEffectHostDescription()->isNucleon);
 
     char* file = std::getenv("OCIO");
     AutoSetAndRestoreThreadLocale locale;
@@ -1535,7 +1535,7 @@ GenericOCIO::describeInContextOutput(ImageEffectDescriptor& desc,
                                      const char* outputSpaceLabel)
 {
 #ifdef OFX_IO_USING_OCIO
-    gHostIsNatron = (getImageEffectHostDescription()->isNatron);
+    gHostIsNucleon = (getImageEffectHostDescription()->isNucleon);
 
     char* file = std::getenv("OCIO");
     AutoSetAndRestoreThreadLocale locale;

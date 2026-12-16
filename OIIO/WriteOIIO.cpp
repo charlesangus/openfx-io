@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -64,7 +64,7 @@ typedef ImageOutput* ImageOutputPtr;
 #define kPluginName "WriteOIIO"
 #define kPluginGrouping "Image/Writers"
 #define kPluginDescription "Write images using OpenImageIO."
-#define kPluginIdentifier "fr.inria.openfx.WriteOIIO"
+#define kPluginIdentifier "io.github.opennucleon.openfx.WriteOIIO"
 #define kPluginVersionMajor 1 // Incrementing this number means that you have broken backwards compatibility of the plug-in.
 #define kPluginVersionMinor 0 // Increment this when you have fixed a bug or made it faster.
 #define kPluginEvaluation 91 // plugin quality from 0 (bad) to 100 (perfect) or -1 if not evaluated
@@ -233,7 +233,7 @@ enum EParamTileSize {
 #define kParamProcessAllLayersLabel "All Layers"
 #define kParamProcessAllLayersHint "When checked, all layers will be written to the file"
 
-#define kParamOutputChannels kNatronOfxParamOutputChannels
+#define kParamOutputChannels kNucleonOfxParamOutputChannels
 #define kParamOutputChannelsChoice kParamOutputChannels "Choice"
 #define kParamOutputChannelsLabel "Layer(s)"
 #define kParamOutputChannelsHint "Select which layer to write to the file. This is either All or a single layer. " \
@@ -710,7 +710,7 @@ WriteOIIOPlugin::onOutputFileChanged(const string& filename,
         switch (finalBitDepth) {
         case eTuttlePluginBitDepth8: {
             if (_ocio->hasColorspace("sRGB")) {
-                // nuke-default, blender, natron
+                // nuke-default, blender, nucleon
                 _ocio->setOutputColorspace("sRGB");
             } else if (_ocio->hasColorspace("sRGB D65")) {
                 // blender-cycles
@@ -733,7 +733,7 @@ WriteOIIOPlugin::onOutputFileChanged(const string& filename,
                     // Cineon in nuke-default, blender
                     _ocio->setOutputColorspace("Cineon");
                 } else if (_ocio->hasColorspace("Cineon Log Curve")) {
-                    // Curves/Cineon Log Curve in natron
+                    // Curves/Cineon Log Curve in nucleon
                     _ocio->setOutputColorspace("Cineon Log Curve");
                 } else if (_ocio->hasColorspace("REDlogFilm")) {
                     // REDlogFilm in aces 1.0.0
@@ -761,7 +761,7 @@ WriteOIIOPlugin::onOutputFileChanged(const string& filename,
                     // blender
                     _ocio->setOutputColorspace("nuke_rec709");
                 } else if (_ocio->hasColorspace("Rec 709 Curve")) {
-                    // natron
+                    // nucleon
                     _ocio->setOutputColorspace("Rec 709 Curve");
                 } else if (_ocio->hasColorspace("Rec.709 - Full")) {
                     // out_rec709full or "Rec.709 - Full" in aces 1.0.0
@@ -1602,7 +1602,7 @@ WriteOIIOPluginFactory::describe(ImageEffectDescriptor& desc)
                               "TIFF (*.tif *.tiff *.tx *.env *.sm *.vsm)\n"
                               "Zfile (*.zfile)");
 
-#if defined(OFX_EXTENSIONS_NATRON) && defined(OFX_EXTENSIONS_NUKE)
+#if defined(OFX_EXTENSIONS_NUCLEON) && defined(OFX_EXTENSIONS_NUKE)
     gIsMultiplanarV2 = (getImageEffectHostDescription()->supportsDynamicChoices && getImageEffectHostDescription()->isMultiPlanar && fetchSuite(kFnOfxImageEffectPlaneSuite, 2, true));
 #else
     gIsMultiplanarV2 = false;

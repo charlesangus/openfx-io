@@ -1,5 +1,5 @@
 /* ***** BEGIN LICENSE BLOCK *****
- * This file is part of openfx-io <https://github.com/NatronGitHub/openfx-io>,
+ * This file is part of openfx-io <https://github.com/opennucleon/openfx-io>,
  * (C) 2018-2021 The Natron Developers
  * (C) 2013-2018 INRIA
  *
@@ -144,7 +144,7 @@ namespace IO {
          **/
         virtual void restoreStateFromParams();
 
-        // Indexes NatronOfxImageEffectPropOCIOFileColourspaces, so the order is fixed by the host.
+        // Indexes NucleonOfxImageEffectPropOCIOFileColourspaces, so the order is fixed by the host.
         enum FileColourCategoryEnum {
             eFileColourCategory8Bit = 0,
             eFileColourCategory16Bit,

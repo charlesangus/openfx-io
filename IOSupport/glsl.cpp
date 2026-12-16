@@ -5,7 +5,7 @@
 #include <glad.h>
 #define HAVE_GLU 1
 #if defined(_WIN32) || defined(__WIN32__) || defined(WIN32)
-// https://github.com/NatronGitHub/openfx-io/issues/4#issuecomment-997284560
+// https://github.com/opennucleon/openfx-io/issues/4#issuecomment-997284560
 #undef HAVE_GLU
 #endif
 #if HAVE_GLU
