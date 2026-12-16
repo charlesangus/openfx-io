@@ -56,7 +56,7 @@ jobs:
 
       - name: Generate testing bundle
         run: |
-          # Generate a self contained bundle that can be used for Nucleon automated testing.
+          # Generate a self contained bundle that can be used for Natron automated testing.
           cp -r Bundle TestingBundle
           MANIFEST_NAME=IO.manifest
           BINARY_NAME=IO.ofx
@@ -102,18 +102,18 @@ jobs:
           update: true
           install: git base-devel mingw-w64-x86_64-wget unzip mingw-w64-x86_64-cc mingw-w64-x86_64-python3 mingw-w64-x86_64-pkg-config
 
-      - name: Install Nucleon pacman repository
+      - name: Install Natron pacman repository
         run: |
-          mkdir ${GITHUB_WORKSPACE}/nucleon_pacman_repo
-          cd ${GITHUB_WORKSPACE}/nucleon_pacman_repo
-          wget https://github.com/opennucleon/OpenNucleon/releases/download/windows-mingw-package-repo/nucleon_package_repo.zip
-          unzip nucleon_package_repo.zip
-          NUCLEON_REPO_PATH=`cygpath -u $GITHUB_WORKSPACE`
-          echo -e "#NUCLEON_REPO_START\n[nucleon]\nSigLevel = Optional TrustAll\nServer = file://${NUCLEON_REPO_PATH}/nucleon_pacman_repo/\n#NUCLEON_REPO_END" >> /etc/pacman.conf
-          pacman -Syl nucleon
-          # Install extra Nucleon packages.
-          pacman -S --needed --noconfirm --overwrite "*" mingw-w64-x86_64-nucleon_openimageio mingw-w64-x86_64-nucleon_seexpr-git \
-            mingw-w64-x86_64-nucleon_poppler mingw-w64-x86_64-nucleon_imagemagick mingw-w64-x86_64-nucleon_ffmpeg-gpl2
+          mkdir ${GITHUB_WORKSPACE}/natron_pacman_repo
+          cd ${GITHUB_WORKSPACE}/natron_pacman_repo
+          wget https://github.com/NatronGitHub/Natron/releases/download/windows-mingw-package-repo/natron_package_repo.zip
+          unzip natron_package_repo.zip
+          NATRON_REPO_PATH=`cygpath -u $GITHUB_WORKSPACE`
+          echo -e "#NATRON_REPO_START\n[natron]\nSigLevel = Optional TrustAll\nServer = file://${NATRON_REPO_PATH}/natron_pacman_repo/\n#NATRON_REPO_END" >> /etc/pacman.conf
+          pacman -Syl natron
+          # Install extra Natron packages.
+          pacman -S --needed --noconfirm --overwrite "*" mingw-w64-x86_64-natron_openimageio mingw-w64-x86_64-natron_seexpr-git \
+            mingw-w64-x86_64-natron_poppler mingw-w64-x86_64-natron_imagemagick mingw-w64-x86_64-natron_ffmpeg-gpl2
 
 
       - name: Build (release)
@@ -136,7 +136,7 @@ jobs:
 
       - name: Generate testing bundle
         run: |
-          # Generate a self contained bundle that can be used for Nucleon automated testing.
+          # Generate a self contained bundle that can be used for Natron automated testing.
           set -x
           cp -r Bundle TestingBundle
           MANIFEST_NAME=IO.manifest
